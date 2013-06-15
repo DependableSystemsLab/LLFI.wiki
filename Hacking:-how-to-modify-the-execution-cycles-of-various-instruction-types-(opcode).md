@@ -1,0 +1,1 @@
+Change the last field of HANDLE_INST() in _/lib/instruction.def_ for the instruction type you want to change. The default value is 1 cycle of all instructions.
