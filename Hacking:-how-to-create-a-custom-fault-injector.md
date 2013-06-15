@@ -1,5 +1,3 @@
-### How to create a custom instruction selector
-
 1. Under _/lib_, create a class that is the child of `class FaultInjector`. You have to implement the `injectFault()` in your class.
 
 2. register the class with `RegisterFaultInjector()`. In the registration, you also provide the name to find the fault injector.
