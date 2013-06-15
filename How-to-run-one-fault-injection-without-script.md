@@ -1,5 +1,5 @@
 # How to run one fault injection without script
-## Note: this is a basic writeup, and I assume you already know some of the basic command like llvm-gcc, opt, llvm-link, etc.
+_Note: this is a basic writeup, and I assume you already know some of the basic command like llvm-gcc, opt, llvm-link, etc._
 
 1. compile the program source codes to one single llvm IR file (.bc, or .ll), using llvm-gcc (and llvm-link). make sure the final IR file contains function 'main'.
 
