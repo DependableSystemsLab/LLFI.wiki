@@ -3,6 +3,7 @@ This page will give a quick overview and guide to the LLFI instTrace Pass.
 The instTrace pass inserts function calls that record every LLFI-indexed instructions value and execution order at run time. When a program that has had the instTrace pass performed on it is executed, an output file will be generated containing a list LLFI-indexed instructions executed by the program, in order of their execution, and with their value.
 
 **Quick Start**
+
 1. Compile the target program to a single linked llvm IR file ie main.ll
 
 2. Run the LLFI genllfiindexpass on main.ll > generate main.indexed.ll (etc)
