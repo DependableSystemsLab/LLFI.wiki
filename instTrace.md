@@ -11,8 +11,7 @@ The instTrace pass inserts function calls that record every LLFI-indexed instruc
 
 4. Run the instTrace pass generating main.traced.ll
 
-4a. instTrace Options: -verboseTrace = output trace insertion information, -out <filename> = store tracing 
-output in <filename> when the final program is run
+5. instTrace Options: -verboseTrace = output trace insertion information, -out <filename> = store tracing output in <filename> when the final program is run
 
 5. Compile and link instTraceLib.c to main.traced.ll > main.linked.ll
 
