@@ -6,7 +6,7 @@
 #Input.yaml parameters
 
 The Input.yaml file is used to configure the compilation and fault injection parameters and options. 
-A few things to note about yaml formating is that you must use space instead of tabs, and that you must leave a space after using an = sign. Incorrect format will cause the script to crash or throw an error.
+A few things to note about yaml formating is that you must use space instead of tabs, and that you must leave _one _space after using a : or - sign. Incorrect format will cause the script to crash or throw an error.
 
 
 
