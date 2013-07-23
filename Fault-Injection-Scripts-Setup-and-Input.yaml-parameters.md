@@ -8,22 +8,22 @@ Here is a brief description of each:
 
 **1) compile-IR.py**: 
 This is an helper script that creates an IR file in the form of "program_name.ll". This script only works on certain configurations of the src folder. If there is a library directory where all the .h files are stored, it should be named "include" for this script to work. Compile-IR.py searches through all files recursively in and under its directory for file extensions that are .c,.cc, or .cpp. These source files are then compiled and linked to generate the IR file. For all src folders that cannot be compiled by this script, an IR file needs to be provided manually.
-`To Run: ./compile-IR.py`
+`example: ./compile-IR.py`
 
 
 **2) create-executables.py**:
 This script looks for the IR file and input.yaml to use them as input and produces 2 executables, prof.exe and fi.exe. This script should be run after an IR file is generated for a specific test program. Also, this should be run whenever changes are made to `compileOption` in input.yaml.
-`To Run: ./create-executables.py`
+`example: ./create-executables.py`
 
 
 **3) profile.py**:
 This script executes prof.exe and generates llfi.prof.stat.txt which is used by fi.exe. To run, user must provide the IR file as the first argument, and the test program arguments after that.
-`To Run: ./profile.py BZIP.ll -o chicken.jpg`
+`example: ./profile.py BZIP.ll -o chicken.jpg`
 
 
 **4) inject.py**:
 This script executes fi.exe and generates results in /std output and /program output. input.yaml must contain parameters under `runOption` Please see below for the input.yaml guide. Likewise to profile.py, user must provide the IR file as the first argument, and the test program arguments after that.
-`To Run: ./inject.py BZIP.ll -o chicken.jpg`
+`example: ./inject.py BZIP.ll -o chicken.jpg`
 
 
 
