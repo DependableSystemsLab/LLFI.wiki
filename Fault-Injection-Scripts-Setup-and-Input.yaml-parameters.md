@@ -37,7 +37,7 @@ These scripts should be run in order initially for each target source folder. Af
 #Input.yaml parameters
 
 The Input.yaml file is used to configure the compilation and fault injection parameters and options. 
-A few things to note about yaml formating is that you must use space instead of tabs, and that you must leave one space after using a : or - sign. Incorrect format will cause the script to crash or throw an error.
+A few things to note about yaml formating is that you must use space instead of tabs, and that you must leave one space after using a : or - sign. Incorrect formatting will cause the script to crash or throw an error.
 
 
 
