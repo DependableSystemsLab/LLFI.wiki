@@ -8,7 +8,7 @@ Here is a brief description of each:
 
 **1) compile-IR.py**: 
 This is an helper script that creates an IR file in the form of "program_name.ll". This script only works on certain configurations of the src folder. If there is a library directory where all the .h files are stored, it should be named "include" for this script to work. Compile-IR.py searches through all files recursively in and under its directory for file extensions that are .c,.cc, or .cpp. These source files are then compiled and linked to generate the IR file. For all src folders that cannot be compiled by this script, an IR file needs to be provided manually.
-`./compile-IR.py`
+`To Run: ./compile-IR.py`
 
 
 **2) create-executables.py**:
