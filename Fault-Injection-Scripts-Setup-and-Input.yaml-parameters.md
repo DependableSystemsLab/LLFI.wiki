@@ -13,17 +13,17 @@ This is an helper script that creates an IR file in the form of "program_name.ll
 
 **2) create-executables.py**:
 This script looks for the IR file and input.yaml to use them as input and produces 2 executables, prof.exe and fi.exe. This script should be run after an IR file is generated for a specific test program. Also, this should be run whenever changes are made to `compileOption` in input.yaml.
-`./create-executables.py`
+`To Run: ./create-executables.py`
 
 
 **3) profile.py**:
 This script executes prof.exe and generates llfi.prof.stat.txt which is used by fi.exe. To run, user must provide the IR file as the first argument, and the test program arguments after that.
-`./profile.py BZIP.ll -o chicken.jpg`
+`To Run: ./profile.py BZIP.ll -o chicken.jpg`
 
 
 **4) inject.py**:
 This script executes fi.exe and generates results in /std output and /program output. input.yaml must contain parameters under `runOption` Please see below for the input.yaml guide. Likewise to profile.py, user must provide the IR file as the first argument, and the test program arguments after that.
-`./inject.py BZIP.ll -o chicken.jpg`
+`To Run: ./inject.py BZIP.ll -o chicken.jpg`
 
 
 
