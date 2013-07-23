@@ -32,7 +32,7 @@ The yaml file in its original state already has the input layout for all options
 * if custominstselector: specify customInstSelector
  
 -`regSelMethod `can = regloc or = customregselector
-* if insttype: specify include and exclude list as described in yaml
+* if regloc: specify srcreg, dstreg etc... as described in yaml
 * if customregselector: specify customRegSelector
  
 -trace can be omitted or have -forward and/or -backward
