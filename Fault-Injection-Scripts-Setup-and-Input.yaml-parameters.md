@@ -1,7 +1,16 @@
-# FaultInject.py Set Up
+# Fault Injection Scripts SetUp
+There are 4 scripts that are provided to help the user automate the process of fault injection.
+Allscripts need to be placed in the src folder directory.
+
+Here is a brief description of each:
+1) Compile-IR.py: This is an helper script that creates an IR file in the form of <program_name>.ll. This script only works on certain configurations of the src folder. If there is a library directory where all the .h files are stored, it should be named "include" for this script to work. Compile-IR.py searches through all files recursively in and under its directory for file extensions that are .c,.cc, or .cpp. These source files are then compiled and linked to generate the IR file. For all src folders that cannot be compiled by this script, an IR file needs to be provided manually.
 
 
-**Will update when the structure is fully developed**
+
+
+These scripts should be run in order initially for each target source folder. After compilation of the target program, and the creation of the profiling and fault injection executables, you may choose to only run inject.py to test different fault injections.
+
+
 
 #Input.yaml parameters
 
