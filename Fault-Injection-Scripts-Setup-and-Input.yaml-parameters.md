@@ -36,7 +36,7 @@ The yaml file in its original state already has the input layout for all options
  
 -trace can be omitted or have -forward and/or -backward
 
- For runtime config. You can specify up to 6 options.
+ For runtime config. You can specify up to 6 options. numOfRuns is mandatory.
  
 * numOfRuns: 
 * fi_type: 
