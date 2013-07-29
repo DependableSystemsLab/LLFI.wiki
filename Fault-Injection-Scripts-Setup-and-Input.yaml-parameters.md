@@ -49,6 +49,7 @@ input-masterlist.yaml is provided as a guide that contains all possible input ke
 The input.yaml file can be thought of as having 3 mandatory sections. setUp, compileOption, and runOption. An optional kernelOption can be selected also. 
 
 **setUp**
+
 setUp must contain targetDirectoryName which specifies where all the fault injection products and outputs will be stored.
 
 **compileOption hierachy**
