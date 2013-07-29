@@ -58,12 +58,12 @@ The yaml file in its original state already has the input layout for all options
  
 -includeInjectionTrace can be omitted or have -forward and/or -backward
 
--tracingPropation can be specified for instruction tracing
+-tracingPropation, when specified, turns on instruction tracing.
 * outputFileName must be specified for this option to be valid
-* maxTrace allow an integer selection for how many instructions to trace after fault is injected
+* maxTrace accepts an integer that specifies how many instructions to trace after fault is injected
 * debugTrace can be selected as true to include debug information in the trace output file
 
- **For runtime config. You can specify up to 6 options. numOfRuns is mandatory.**
+**For runtime config. You can specify up to 6 options. numOfRuns is mandatory.**
  
 * numOfRuns: 
 * fi_type: 
