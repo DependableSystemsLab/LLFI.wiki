@@ -49,16 +49,16 @@ The yaml file in its original state already has the input layout for all options
 **You can view the hierachy of the compile config as such.**
  
 -`instSelMethod `can = insttype or = custominstselector
-* if insttype: specify include and exclude list as described in yaml
+* if insttype: specify include and exclude list as described in masterlist.yaml
 * if custominstselector: specify customInstSelector
  
 -`regSelMethod `can = regloc or = customregselector
-* if regloc: specify srcreg, dstreg etc... as described in yaml
+* if regloc: specify srcreg, dstreg etc... as described in masterlist.yaml
 * if customregselector: specify customRegSelector
  
--includeInjectionTrace can be omitted or have -forward and/or -backward
+-`includeInjectionTrace` can be omitted or have -forward and/or -backward
 
--tracingPropation, when specified, turns on instruction tracing.
+-`tracingPropation`, when specified, turns on instruction tracing.
 * outputFileName must be specified for this option to be valid
 * maxTrace accepts an integer that specifies how many instructions to trace after fault is injected
 * debugTrace can be selected as true to include debug information in the trace output file
