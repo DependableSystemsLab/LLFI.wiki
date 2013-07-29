@@ -1,7 +1,7 @@
 # Fault Injection Scripts SetUp
 There are 4 scripts that are provided to help the user automate the process of fault injection.
-All scripts need to be placed in the src folder directory.
-All scripts use input.yaml as input, for `targetDirectoryName`. Some scripts will require more parameters.
+All scripts should to be executed when the current directory is the src directory.
+All scripts use input.yaml as input (which needs to be stored in the src directory), for `targetDirectoryName`. Some scripts require other parameters in input.yaml, it is good practice to have input.yaml prepared before running the scripts.
 
 Here is a brief description of each:
 
@@ -17,12 +17,12 @@ This script looks for the IR file and input.yaml to use them as input and produc
 
 
 **3) profile.py**:
-This script executes prof.exe and generates llfi.prof.stat.txt which is used by fi.exe. To run, user must provide the IR file as the first argument, and the test program arguments after that.
+This script executes prof.exe and generates llfi.prof.stat.txt which will be used by fi.exe. To run, user must provide the IR file name (not the path) as the first argument, and the test program arguments after that.
 `example: ./profile.py BZIP.ll -o chicken.jpg`
 
 
 **4) inject.py**:
-This script executes fi.exe and generates results in /std output and /program output. input.yaml must contain parameters under `runOption` Please see below for the input.yaml guide. Likewise to profile.py, user must provide the IR file as the first argument, and the test program arguments after that.
+This script executes fi.exe and generates results in /std output and /program output. input.yaml must contain parameters under `runOption` Please see below for the input.yaml guide. Likewise to profile.py, user must provide the IR file name (not the path) as the first argument, and the test program arguments after that.
 `example: ./inject.py BZIP.ll -o chicken.jpg`
 
 
@@ -36,17 +36,22 @@ These scripts should be run in order initially for each target source folder. Af
 
 #Input.yaml parameters
 
-The Input.yaml file is used to configure the compilation and fault injection parameters and options. 
-A few things to note about yaml formating is that you must use space instead of tabs, and that you must leave one space after using a : or - sign. Incorrect formatting will cause the script to crash or throw an error.
+The Input.yaml file is used to configure the compilation and fault injection parameters and options. This file must be provided in the src directory of your target program prior to compilation, profiling, and fault injection. 
+
+A few things to note about yaml formating is that you must use spaces instead of tabs, and that you must leave one space after using a : or - sign. Incorrect formatting will cause the script to crash or throw an error.
 
 
 
-The yaml file in its original state already has the input layout for all options described.
+input-masterlist.yaml is provided as a guide that contains all possible input keys and values that will be described below. It will be a useful reference for constructing your own input.yaml. A sample input.yaml is provided as sample-input.yaml also.
 
-(w/ the exception of `instSelMethod`and `regSelMethod`... See below)
- 
 
-**You can view the hierachy of the compile config as such.**
+
+The input.yaml file can be thought of as having 3 mandatory sections. setUp, compileOption, and runOption. An optional kernelOption can be selected also. 
+
+**setUp**
+setUp must contain targetDirectoryName which specifies where all the fault injection products and outputs will be stored.
+
+**compileOption hierachy**
  
 -`instSelMethod `can = insttype or = custominstselector
 * if insttype: specify include and exclude list as described in masterlist.yaml
@@ -63,7 +68,7 @@ The yaml file in its original state already has the input layout for all options
 * maxTrace accepts an integer that specifies how many instructions to trace after fault is injected
 * debugTrace can be selected as true to include debug information in the trace output file
 
-**For runtime config. You can specify up to 6 options. numOfRuns is mandatory.**
+**For runOptions. You can specify up to 6 options. numOfRuns is mandatory.**
  
 * numOfRuns: 
 * fi_type: 
@@ -73,4 +78,5 @@ The yaml file in its original state already has the input layout for all options
 * fi_bit: 
 
 
- 
+**kernelOption**
+If you wish to not be prompted by a confirmation screen whenever all runOptions are specified and numOfRuns is greater than 1, you may include the flag `-forceRun`
