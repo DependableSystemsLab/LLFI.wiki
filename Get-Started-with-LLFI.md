@@ -27,18 +27,18 @@ The _input.yaml_ file is used to configure the compilation and fault injection p
 
 A few things to note about yaml formating is that you must use spaces instead of tabs, and that you must leave one space after using a : or - sign. Incorrect formatting will cause the script to crash or throw an error.
 
-_input-masterlist.yaml_ under _< LLFI_SRC_ROOT >/bin/_ is provided as a guide that contains all possible input keys and values that will be described below. It will be a useful reference for constructing your own _input.yaml_. There is a sample _input.yaml_ is provided as _sample-input.yaml_ also.
+_input_masterlist.yaml_ under _< LLFI_SRC_ROOT >/bin/_ is provided as a guide that contains all possible input keys and values that will be described below. It will be a useful reference for constructing your own _input.yaml_. There is a sample _input.yaml_ is provided as _sample_input.yaml_ also.
 
 The input.yaml file can be thought of as having 2 mandatory sections. compileOption, and runOption. An optional kernelOption, and an optional timeOut can be selected also. 
 
 **compileOption hierachy**
  
 -`instSelMethod` can = insttype or = custominstselector
-* if insttype: specify include and exclude list as described in _input-masterlist.yaml_, to include/exclude certain types of instructions as fault injection targets.
+* if insttype: specify include and exclude list as described in _input_masterlist.yaml_, to include/exclude certain types of instructions as fault injection targets.
 * if custominstselector: specify customInstSelector (and customInstSelectorOption), to use the custom instruction selector to select instructions as fault injection targets.
  
 -`regSelMethod` can = regloc or = customregselector
-* if regloc: specify srcreg, dstreg etc... as described in _input-masterlist.yaml_, to include certain operands as fault injection register target.
+* if regloc: specify srcreg, dstreg etc... as described in _input_masterlist.yaml_, to include certain operands as fault injection register target.
 * if customregselector: specify customRegSelector (and customRegSelectorOption), to use the custom register selector to select registers as fault injection register target.
 
 -`includeInjectionTrace` can be omitted or have -forward and/or -backward, to include forward/backward trace of the selected instructions above as fault injection targets.
