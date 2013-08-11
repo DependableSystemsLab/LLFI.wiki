@@ -51,7 +51,7 @@ If you enable this option and get the trace information during the fault injecti
 **For runOptions. You can specify up to 6 options. numOfRuns is mandatory.**
  
 * numOfRuns: 
-* fi_type: type of faults to be injected. bitflip, etc, default is bitflip. You can also develop custom fault types and specify them here.
+* fi_type: type of faults to be injected. bitflip, _stuck_at_0_ , _stuck_at_1_ etc, default is bitflip. You can also develop custom fault types and specify them here.
 * fi_cycle: The runtime cycle to do the fault injection; if not specified, LLFI will randomly pick one of total runtime cycles collected in the profiling run. We recommend you not to specify the option unless you know what you are doing (e.g. you are reproducing a fault injection experiment).
 * fi_reg_index: The register index you intend to inject faults into. If not specified, LLFI will randomly pick one of the target registers of the selected instruction for fault injection. We recommend you not to specify the option unless you know what you are doing (e.g. you are reproducing a fault injection experiment).
 * fi_index: The LLFI index you intend to inject faults into. NOTE here if you specify this option, LLFI will inject faults into every runtime instances of the specified instruction. Also NOTE that if you have specified fi_cyle, this option will not be used. If you want to inject randomly into ONLY ONE runtime instance of a specific instruction, use the custom instruction selector named `llfiindex` for compileOpt and fi_cycle for runtimeOpt.
