@@ -12,6 +12,11 @@ Discusses how to use provided utilities (scripts) to perform fault injections.
     
 Describes the overall working flow of LLFI. This is good for you to understand how LLFI works, and it is a good start when you want to replace certain scripts with your own version.
 
+### Documentation for some custom fault injection instruction/register selectors and injectors
+* [[How to Use llfiindex Fault Injection Instruction Selector|How-to-Use-llfiindex-Fault-Injection-Instruction-Selector]]
+
+  Describes a fault injection instruction selector named `llfiindex`, the instruction selector allows users to specify certain instruction(s) (variable(s)) as fault injection targets and only inject faults to the specified instruction(s).
+
 ## Programming Documentation
 For those who want to develop custom functions to customize LLFI.
 
