@@ -6,4 +6,4 @@
 
 4. run the fault injection executable with the custom fault injector. You need to use the option `fi_type=<name given in step 2>` in _llfi.config.fi.txt_ to invoke the custom fault injector.
 
-5. There are some sample fault injectors in _< LLFI_SRC_ROOT >/runtime_lib/commonfaultinjectors.cpp_. Play it first to get an idea.
+5. There are some sample fault injectors in _< LLFI_SRC_ROOT >/runtime_lib/CommonFaultInjectors.cpp_. Play it first to get an idea.
