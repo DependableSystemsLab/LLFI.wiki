@@ -8,7 +8,7 @@
 
 4. Run passes with the custom instruction selector. You need to use the option `-custominstselector -fiinstselectorname <name given in step 2>` to invoke the custom instruction selector.
 
-5. There is a sample instruction selector in _samplefiinstselector.cpp_, and a LLFI index based instruction selector in _LLFIIndexFIInstSelector.cpp_. Play with them first to get an idea.
+5. There is a sample instruction selector in _SampleFIInstselector.cpp_, and a LLFI index based instruction selector in _LLFIIndexFIInstSelector.cpp_. Play with them first to get an idea.
 
 ## How to create a custom register selector
 
@@ -20,4 +20,4 @@
 
 4. Run passes with the custom register selector. You need to use the option `-customregselector -firegselectorname <name given in step 2>` to invoke the custom register selector.
 
-5. There is a sample register selector in samplefiregselector.cpp. Play it first to get an idea.
+5. There is a sample register selector in _SampleFIRegSelector.cpp_. Play it first to get an idea.
