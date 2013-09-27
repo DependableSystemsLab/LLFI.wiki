@@ -46,7 +46,6 @@ The input.yaml file can be thought of as having 2 mandatory sections. compileOpt
 -`tracingPropation`, when specified, turns on instruction tracing, which trace the dynamic instruction values of all instructions. This can be used to study the fault propagation at the instruction level.
 * maxTrace accepts an integer that specifies how many instructions to trace after fault is injected during fault injection run
 * debugTrace can be selected as true to include debug information during the instrumentation.
-If you enable this option and get the trace information during the fault injections, you can use tracediff under _<LLFI_DST_ROOT>/tools_ to get a summary of the comparison between a golden trace and a fault injection trace.
 
 **For runOptions. You can specify up to 6 options. numOfRuns is mandatory.**
  

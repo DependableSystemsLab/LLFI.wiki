@@ -12,6 +12,10 @@ Discusses how to use provided utilities (scripts) to perform fault injections.
     
 Describes the overall working flow of LLFI. This is good for you to understand how LLFI works, and it is a good start when you want to replace certain scripts with your own version.
 
+[[Generate and Analyse Program Instruction Traces|Generate-Analyse-Traces]]
+
+Describes the input necessary to create program instruction traces, and how to use the tools available to analyse them. The instruction trace here is the dumped runtime values of all instructions in the provided program.
+
 ### Documentation for some custom fault injection instruction/register selectors and injectors
 * [[How to Use llfiindex Fault Injection Instruction Selector|How-to-Use-llfiindex-Fault-Injection-Instruction-Selector]]
 
