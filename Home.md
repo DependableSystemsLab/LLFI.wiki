@@ -6,7 +6,6 @@ For those new to LLFI.
 
 [[Get Started with LLFI|Get-Started-with-LLFI]]
 
-[[Get Started with using LLFI with GUI]] 
    
 Discusses how to use provided utilities (scripts) to perform fault injections.
 
