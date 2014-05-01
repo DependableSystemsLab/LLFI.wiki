@@ -5,11 +5,8 @@ The goal of LLFI wiki page is to provide instructions for you to get started wit
 For those new to LLFI.
 
 [[Get Started with LLFI|Get-Started-with-LLFI]]
-
    
 Discusses how to use provided utilities (scripts) to perform fault injections.
-
-
 
 [[How to Run the Fault Injection Experiment without Script|How-to-Run-the-Fault-Injection-Experiment-without-Script]]
     
@@ -18,6 +15,8 @@ Describes the overall working flow of LLFI. This is good for you to understand h
 [[Generate and Analyse Program Instruction Traces|Generate-Analyse-Traces]]
 
 Describes the input necessary to create program instruction traces, and how to use the tools available to analyse them. The instruction trace here is the dumped runtime values of all instructions in the provided program.
+
+[[Get Started with using LLFI with GUI]]
 
 ### Documentation for some custom fault injection instruction/register selectors and injectors
 * [[How to Use llfiindex Fault Injection Instruction Selector|How-to-Use-llfiindex-Fault-Injection-Instruction-Selector]]
