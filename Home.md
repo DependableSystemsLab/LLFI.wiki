@@ -5,7 +5,7 @@ The goal of LLFI wiki page is to provide instructions for you to get started wit
 For those new to LLFI.
 
 [[Get Started with LLFI|Get-Started-with-LLFI]]
-    
+[[Get Started with using LLFI with GUI]]    
 Discusses how to use provided utilities (scripts) to perform fault injections.
 
 [[How to Run the Fault Injection Experiment without Script|How-to-Run-the-Fault-Injection-Experiment-without-Script]]
