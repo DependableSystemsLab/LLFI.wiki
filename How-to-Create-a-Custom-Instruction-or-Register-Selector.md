@@ -23,3 +23,5 @@
 4. Run passes with the custom register selector. You need to use the option `-customregselector -firegselectorname <name given in step 2>` to invoke the custom register selector.
 
 5. There is a sample register selector in _SampleFIRegSelector.cpp_. Play it first to get an idea.
+
+6. [GUI] To get the custom register selector to show up in the LLFI GUI, add the name of the selector, exactly as registered, to the file LLFI_SRC_ROOT/LLFI-GUI/customRegister-list.txt
