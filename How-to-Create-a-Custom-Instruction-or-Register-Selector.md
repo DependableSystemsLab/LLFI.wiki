@@ -10,6 +10,8 @@
 
 5. There is a sample instruction selector in _SampleFIInstselector.cpp_, and a LLFI index based instruction selector in _LLFIIndexFIInstSelector.cpp_. Play with them first to get an idea.
 
+6. [GUI] To get the custom instruction selector to show up in the LLFI GUI, add the name of the selector, exactly as registered, to the file LLFI_SRC_ROOT/LLFI-GUI/customInstruction-list.txt
+
 ## How to create a custom register selector
 
 1. Under _< LLFI_SRC_ROOT >/llvm_passes/_, create a class that is the child of `class FIRegSelector`. You have to implement the `bool isRegofInstFITarget(Value *reg, Instruction *inst)` in your class. The method returns `true` if the input `reg` of `inst` is the intended fault injection targets.
