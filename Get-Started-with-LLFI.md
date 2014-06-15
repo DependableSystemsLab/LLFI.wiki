@@ -43,7 +43,7 @@ The input.yaml file can be thought of as having 2 mandatory sections. compileOpt
 
 -`includeInjectionTrace` can be omitted or have -forward and/or -backward, to include forward/backward trace of the selected instructions above as fault injection targets.
 
--`tracingPropation`, when specified, turns on instruction tracing, which trace the dynamic instruction values of all instructions. This can be used to study the fault propagation at the instruction level.
+-`tracingPropagation`, when specified, turns on instruction tracing, which traces the dynamic instruction values of all instructions. This can be used to study the fault propagation at the instruction level.
 * maxTrace accepts an integer that specifies how many instructions to trace after fault is injected during fault injection run
 * debugTrace can be selected as true to include debug information during the instrumentation.
 
