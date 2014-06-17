@@ -18,7 +18,11 @@ Describes the input necessary to create program instruction traces, and how to u
 
 [[Get Started with using LLFI with GUI]]
 
-[[Steps in using LLFI from the Command Line]]
+Describes the steps in using LLFI with the GUI
+
+[[Steps in using LLFI from Command Line]]
+
+Describes the steps in using LLFI from the command line at a high level
 
 ### Documentation for some custom fault injection instruction/register selectors and injectors
 * [[How to Use llfiindex Fault Injection Instruction Selector|How-to-Use-llfiindex-Fault-Injection-Instruction-Selector]]
