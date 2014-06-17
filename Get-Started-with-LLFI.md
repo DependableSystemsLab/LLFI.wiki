@@ -49,17 +49,17 @@ The input.yaml file can be thought of as having 2 mandatory sections. compileOpt
 
 **For runOptions. You can specify up to 6 options. numOfRuns is mandatory.**
  
-* numOfRuns: 
+* numOfRuns: This is self-explanatory.
 * fi_type: type of faults to be injected. bitflip, _stuck_at_0_ , _stuck_at_1_ etc, default is bitflip. You can also develop custom fault types and specify them here.
 * fi_cycle: The runtime cycle to do the fault injection; if not specified, LLFI will randomly pick one of total runtime cycles collected in the profiling run. We recommend you not to specify the option unless you know what you are doing (e.g. you are reproducing a fault injection experiment).
 * fi_reg_index: The register index you intend to inject faults into. If not specified, LLFI will randomly pick one of the target registers of the selected instruction for fault injection. We recommend you not to specify the option unless you know what you are doing (e.g. you are reproducing a fault injection experiment).
-* fi_index: The LLFI index you intend to inject faults into. NOTE here if you specify this option, LLFI will inject faults into every runtime instances of the specified instruction. Also NOTE that if you have specified fi_cyle, this option will not be used. If you want to inject randomly into ONLY ONE runtime instance of a specific instruction, use the custom instruction selector named `llfiindex` for compileOpt and fi_cycle for runtimeOpt.
+* fi_index: The LLFI index you intend to inject faults into. NOTE here if you specify this option, LLFI will inject faults into every runtime instances of the specified instruction. Also NOTE that if you have specified fi_cyle, this option will not be used. If you want to inject randomly into ONLY ONE runtime instance of a specific instruction, use the custom instruction selector named `llfiindex` for compileOpt and fi_cycle for runtimeOpt. We recommend you not to specify the option unless you know what you are doing (e.g. you are reproducing a fault injection experiment).
 * fi_bit: The bit you want to inject faults into. If not specified, LLFI will randomly pick one of the target register bits for fault injection. We recommend you not to specify the option unless you know what you are doing (e.g. you are reproducing a fault injection experiment).
-
+* fi_random_seed: The random seed that is used by LLFI to choose the above parameters when they are not specified. You can set this to a fixed value if you want to reproduce a previous run. We recommend you not to specify the option unless you know what you are doing (e.g. you are reproducing a fault injection experiment).
 
 **kernelOption**
-If you wish to not be prompted by a confirmation screen whenever all runOptions are specified and numOfRuns is greater than 1, you may include the flag `-forceRun`. We recommend you not to specify the option unless you know what you are doing.
+If you wish to not be prompted by a confirmation screen whenever all runOptions are specified and numOfRuns is greater than 1, you may include the flag `-forceRun`. Remember that this will end up injecting exactly the same fault in each run. We recommend you not to specify the option unless you know what you are doing. 
 
 **timeOut**
-To specify a timeOut value for fault injection experiments. The timeOut value is used to decide whether the program hangs or not.
+To specify a timeOut value for fault injection experiments. The timeOut value is used to decide whether the program hangs or not. We recommend specifying this to be high enough to ensure you don't get false positives.
 
