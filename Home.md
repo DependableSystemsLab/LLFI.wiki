@@ -1,8 +1,7 @@
 ## Overview
 The goal of LLFI wiki page is to provide instructions for you to get started with LLFI and customize LLFI based on your requirement.
 
-## User Guides
-For those new to LLFI.
+## User Guides for those new to LLFI
 
 [[ Get Started with LLFI using the GUI | Get Started with using LLFI with GUI]]
 
