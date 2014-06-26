@@ -4,7 +4,7 @@ The goal of LLFI wiki page is to provide instructions for you to get started wit
 ## User Guides
 For those new to LLFI.
 
-[ Get Started with LLFI using the GUI | Get Started with using LLFI with GUI]]
+[[ Get Started with LLFI using the GUI | Get Started with using LLFI with GUI]]
 
 Describes the steps in using LLFI with the GUI
 
