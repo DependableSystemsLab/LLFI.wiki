@@ -15,9 +15,9 @@ Discusses how to use provided utilities (scripts) to perform fault injections fr
     
 Describes the overall working flow of LLFI. This is good for you to understand how LLFI works, and it is a good start when you want to replace certain scripts with your own version.
 
-[[Generate and Analyse Program Instruction Traces|Generate-Analyse-Traces]]
+[[Analyze Error Propagation at the LLVM Bitcode level |Generate-Analyse-Traces]]
 
-Describes the input necessary to create program instruction traces, and how to use the tools available to analyse them. The instruction trace here is the dumped runtime values of all instructions in the provided program.
+Describes the input necessary to create program instruction traces, and how to use the tools available to analyze error propagation using the traces. The instruction trace here is the dumped runtime values of all instructions in the provided program.
 
 [[High Level Description of the Steps in LLFI]]
 
