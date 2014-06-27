@@ -2,19 +2,31 @@
 Here we describe the procedure for performing fault injections in LLFI using GUI. We provide step by step  instruction to inject fault and to view the results. 
 
 ##Fault Injection Procedure using GUI
-The first step is to select the target program for fault injection. The user can upload any C/C++ source file by selecting; File->Open->Select. It also possible to directly upload the intermediate representation (IR) file with .ll file extension. 
+The first step is to select the target program for fault injection. The user can upload any C/C++ source file by selecting; File->Open->Select. It also possible to directly upload the intermediate representation (IR) file with .ll file extension. The Figure below is a screenshot for opening files.
+
+![openfile](https://cloud.githubusercontent.com/assets/5742761/3418140/25673040-fe42-11e3-83a7-99fc9286d27a.jpg)
 
 The procedure contains the following steps once the file is uploaded: 
 
-**1) Compile To IR**: If a C/C++ source file is uploaded then click on the "Compile To IR" button.  When the program is successfully compiled then a success message with the name of IR file that is created will be displayed. If IR file is uploaded then this step will be skipped.
+**1) Compile To IR**: If a C/C++ source file is uploaded then click on the "Compile To IR" button.  When the program is successfully compiled then a success message with the name of IR file that is created will be displayed. If IR file is uploaded then this step will be skipped. The figure below is a screenshot of a successful completion of "Compile To IR".
 
-**2) Instrument**: Once the intermediate representation (IR) file is created click on "Instrument" button. The instrument dialog box will open, where the user can select the configuration parameters (input.yaml).  Select the Instruction Type, Register Location and trace options before clicking the "Instrument" button in the dialog box. The user can also upload any .yaml file (correct format) by clicking on "Select Profile…" button.
+![compiletoir](https://cloud.githubusercontent.com/assets/5742761/3418210/e88fd8a6-fe42-11e3-889d-ca4e9aeb1fc5.jpg)
 
-**3) Profiling**:After instrumentation, click on the "Profiling" button. However if the program requires any command line inputs, provide them in the "Command Line Input" text box before clicking "Profiling". Profiling displays the No.of.Index and No.of.Cycle on the Profiling Status tab in the bottom pane.
+**2) Instrument**: Once the intermediate representation (IR) file is created click on "Instrument" button. The instrument dialog box will open, where the user can select the configuration parameters (input.yaml).  Select the Instruction Type, Register Location and trace options before clicking the "Instrument" button in the dialog box. The user can also upload any .yaml file (correct format) by clicking on "Select Profile…" button. The figure below is an example of Instrument interface.
 
-**4) Runtime Options**: Click on the "Runtime Options" to configure the fault injection. The user should provide Number of Runs and Fault injection type (mandatory), while other inputs are optional. The user can also save the profile by checking the "Save Profile" checkbox before clicking "Submit". If the user uploaded a .yaml file with the runtime options then this step could be skipped. Click on the "Delete Run" button to delete a runtime option.
+![instrument1](https://cloud.githubusercontent.com/assets/5742761/3418241/51c7434a-fe43-11e3-999d-7758a073a1dd.jpg)
 
-**5) Fault Injection**:Click on the "Inject Fault" button  to perform fault injection. When fault injection is completed click on the "Fault Injection Status" and "Fault Summary" tabs to view the result of the fault injections.
+**3) Profiling**:After instrumentation, click on the "Profiling" button. However if the program requires any command line inputs, provide them in the "Command Line Input" text box before clicking "Profiling". Profiling displays the No.of.Index and No.of.Cycle on the Profiling Status tab in the bottom pane. The figure below is a successful completion of profiling.
+
+![profiling](https://cloud.githubusercontent.com/assets/5742761/3418255/94cbc31e-fe43-11e3-97fc-8ccdc508a67e.jpg)
+
+**4) Runtime Options**: Click on the "Runtime Options" to configure the fault injection. The user should provide Number of Runs and Fault injection type (mandatory), while other inputs are optional. The user can also save the profile by checking the "Save Profile" checkbox before clicking "Submit". If the user uploaded a .yaml file with the runtime options then this step could be skipped. Click on the "Delete Run" button to delete a runtime option. The figure below is a screenshot of Runtime Options interface.
+
+![runtimeoptions](https://cloud.githubusercontent.com/assets/5742761/3418268/d58fbe3c-fe43-11e3-97e5-8369dc8019ac.jpg)
+
+**5) Fault Injection**:Click on the "Inject Fault" button  to perform fault injection. When fault injection is completed click on the "Fault Injection Status" and "Fault Summary" tabs to view the result of the fault injections. The figure below is a screenshot of a completion of "Inject Fault", you can also see the "Fault Injection Status" table in the figure.
+
+![injectfault](https://cloud.githubusercontent.com/assets/5742761/3418292/54ae20aa-fe44-11e3-8775-ee042ac28f78.jpg)
 
 **6) Trace Graph**:Click on the "Trace Graph" button  to view the fault propagation. After fault injection is completed, click on the "Fault Injection Status" tabs to select the runs to you want to trace. After selecting the runs you want to trace and clicking on the "Trace Graph" button, a trace graph window will pop up. The figure below is a screenshot of a sample trace graph.
 ![traceexample](https://cloud.githubusercontent.com/assets/5742761/3417905/fa26d618-fe3e-11e3-91ac-14b5529069b4.jpg)
