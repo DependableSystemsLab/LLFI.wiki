@@ -14,10 +14,10 @@ The script exists under _< LLFI_DST_ROOT >/bin/_. The goal of the script is to i
 This should be run whenever changes are made to `compileOption` in _input.yaml_.
 
 **2) profile**:
-The script exists under _< LLFI_DST_ROOT >/bin/_. The script executes the profiling executable that is generated in step 1), and produces _llfi.prof.stat.txt_ which will be used by the fault injection executable. To run this, you need to sit at the parent directory of the profiling exeuctable ( _*-profiling.exe_ ), which is the same directory as input IR file if you haven't moved files after step 1). More details can be found by running `profile --help`
+The script exists under _< LLFI_DST_ROOT >/bin/_. The script executes the profiling executable that is generated in step 1), and produces _llfi.prof.stat.txt_ which will be used by the fault injection executable. To run this, you need to sit at the parent directory of the profiling exeuctable ( _*-profiling.exe_ ), which is the same directory as input IR file if you haven't moved files after step 1). More details can be found by running `profile --help`. NOTE: If you call this script from the command line, your first argument should be --CLI. 
 
 **3) injectfault**:
-The script exists under _< LLFI_DST_ROOT >/bin/_. The script executes the fault injection executable that is generated in step 1). To run this, you need to sit at the parent directory of the fault injection exeuctable ( _*-faultinjection.exe_ ), which is the same directory as input IR file if you haven't moved files after step 1). More details can be found by running `injectfault --help`. To run this, _input.yaml_ must contain parameters under `runOption` Please see below for the _input.yaml_ guide.
+The script exists under _< LLFI_DST_ROOT >/bin/_. The script executes the fault injection executable that is generated in step 1). To run this, you need to sit at the parent directory of the fault injection exeuctable ( _*-faultinjection.exe_ ), which is the same directory as input IR file if you haven't moved files after step 1). More details can be found by running `injectfault --help`. To run this, _input.yaml_ must contain parameters under `runOption` Please see below for the _input.yaml_ guide. NOTE: If you call this script from the command line, your first argument should be --CLI. 
 
 These scripts should be run in order initially for each target IR file. After compilation of the target program, and the creation of the profiling and fault injection executables, you may choose to only run `injectfault` to test different fault injections. However, if you need to make changes on the `compileOption` in _input.yaml_ (e.g. Inject into different sets of instructions.), you need to restart the procedure from step 1)
 
@@ -62,4 +62,3 @@ If you wish to not be prompted by a confirmation screen whenever all runOptions 
 
 **timeOut**
 To specify a timeOut value for fault injection experiments. The timeOut value is used to decide whether the program hangs or not. We recommend specifying this to be high enough to ensure you don't get false positives.
-
