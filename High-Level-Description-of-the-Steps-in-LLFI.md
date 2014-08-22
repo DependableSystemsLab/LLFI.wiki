@@ -25,7 +25,7 @@ The goal of this document is to list the purpose of the steps in LLFI and their 
 
 	Output: Outcome of the fault injected experiments, as well as the log files for the injections and the output files generated. Any error messages written to stderr by the application are also logged.
 
-5. Tracing (optional): The purpose of this step is to trace the propagation of faults in the LLVM IR code. We need to specify that the trace should be collected at compile-time (step 2). This generates an execution trace after the profiling and fault-injection steps, for each fault injected. The traces can be compared to identify how the fault propagated. 
+5. Tracing (optional): The purpose of this step is to trace the propagation of faults in the LLVM IR code and to visualize how the LLVM IR code are mapped to the C/C++ source code. We need to specify that the trace should be collected at compile-time (step 2). This generates an execution trace after the profiling and fault-injection steps, for each fault injected. The traces can be compared to identify how the fault propagated. 
 
 	Input: The input.yaml file with the traceFlag set to true and the tracing .ll file generated, the outputs of the profiling and fault injection steps
 
