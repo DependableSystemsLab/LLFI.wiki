@@ -1,4 +1,4 @@
-The goal of this document is to list the purpose of the steps in LLFI and their input/output dependencies. This document does not contain low-level information such as paths etc., but rather examines each step at a high level. 
+The goal of this document is to list the purpose of the steps in LLFI and their input/output dependencies. This document does not contain low-level information such as paths etc., but rather examines each step at a high level. The HOWTO documents explain how to use LLFI using the GUI and the command line interface respectively.
 
 1. CompileToIR: This compiles the source files to .ll form, which is LLVM’s Intermediate representation (IR). This step is essential for analyzing the programs using LLFI.
 
