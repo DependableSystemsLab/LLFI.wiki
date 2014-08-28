@@ -28,7 +28,7 @@ The procedure contains the following steps once the file is uploaded:
 
 ![injectfault](https://cloud.githubusercontent.com/assets/5742761/3418756/c18b596e-fe4d-11e3-8770-5b38b051d5f6.jpg)
 
-**6) Trace Graph**:Click on the "Trace Graph" button  to view the fault propagation. After fault injection is completed, click on the "Fault Injection Status" tabs to select the runs to you want to trace. After selecting the runs you want to trace and clicking on the "Trace Graph" button, a trace graph window will pop up. The figure below is a screenshot of a sample trace graph.
+**6) Trace Graph**:Click on the "Trace Graph" button  to trace the fault propagation. After fault injection is completed, click on the "Fault Injection Status" tabs to select the runs to you want to trace. After selecting the runs you want to trace and clicking on the "Trace Graph" button, a trace graph window will pop up. The trace graph contains the flow of the LLVM IR instructions, and the mapping information of LLVM IR instructions to the C source code (if applicable). The figure below is a screenshot of a sample trace graph.
 ![traceexample](https://cloud.githubusercontent.com/assets/5742761/3417905/fa26d618-fe3e-11e3-91ac-14b5529069b4.jpg)
 
 ###SDC Option:
