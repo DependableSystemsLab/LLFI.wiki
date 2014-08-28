@@ -3,6 +3,10 @@ The goal of LLFI wiki page is to provide instructions for you to get started wit
 
 ## User Guides for those new to LLFI
 
+[[High Level Description of the Steps in LLFI]]
+
+Describes the steps in using LLFI, their purpose and their input/output dependencies
+
 [[ Get Started with LLFI using the GUI | Get Started with using LLFI with GUI]]
 
 Describes the steps in using LLFI with the GUI
@@ -19,9 +23,6 @@ Describes the overall working flow of LLFI. This is good for you to understand h
 
 Describes the input necessary to create program instruction traces, and how to use the tools available to analyze error propagation using the traces. The instruction trace here is the dumped runtime values of all instructions in the provided program.
 
-[[High Level Description of the Steps in LLFI]]
-
-Describes the steps in using LLFI, their purpose and their input/output dependencies
 
 ### Documentation for some custom fault injection instruction/register selectors and injectors
 * [[How to Use llfiindex Fault Injection Instruction Selector|How-to-Use-llfiindex-Fault-Injection-Instruction-Selector]]
