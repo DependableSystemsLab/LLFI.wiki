@@ -77,13 +77,13 @@ After it finishes, following files will generated:
 ```
 FI stat: fi_type=bitflip, fi_index=1998, fi_cycle=1523447, fi_reg_index=0, fi_reg_width=64, fi_bit=47, opcode=getelementptr
 ```
-The message above shows that this injection is done with _bitflip_ type fault, the llfi\_index of the static instruction being corrupted is 1998, the injection is done at dynamic counts: 1523447, the corrupted register is the destination register of selected instruction. The target register is 64-bit wide, the flipped bit is 47th bit. The opcode of the selected instruction is _getelementptr_ (An LLVM IR instruction type).
+The message above shows that this injection is done with _bitflip_ type fault, the llfi\_index of the static instruction being corrupted is 1998, the injection is done at dynamic counts: 1523447, the corrupted register is the destination register (0: destination register, 1: first source register, 2: second source register ...) of selected instruction. The target register is 64-bit wide, the flipped bit is 47th bit. The opcode of the selected instruction is _getelementptr_ (An LLVM IR instruction type).
 
 **llfi/llfi_stat_output/llfi.stat.trace._m_-_n_.txt**: These files are tracing records of the corresponding faulty runs. These are generated if _tracingPropagation_ is set to True and used later in trace analysis.
 
 
 ##_input.yaml_ parameters
-The _input.yaml_ file is used to configure the compilation and fault injection parameters and options. This file must be provided in same directory as your single IR file before going through the whole procedure. If you have moved the directory created in step 1), you also need to provide the file in the parent directory of your profiling/faultinjection executable in order to run the step 2)/3).
+The **_input.yaml_** file is used to configure the compilation and fault injection parameters and options. This file must be provided in same directory as your single IR file before going through the whole procedure. If you have moved the directory created in step 1), you also need to provide the file in the parent directory of your profiling/faultinjection executable in order to run the step 2)/3).
 
 A few things to note about yaml formating is that you must use spaces instead of tabs, and that you must leave one space after using a : or - sign. Incorrect formatting will cause the script to crash or throw an error.
 
@@ -91,34 +91,177 @@ _input_masterlist.yaml_ under _< LLFI_SRC_ROOT >/bin/_ is provided as a guide th
 
 The input.yaml file can be thought of as having 2 mandatory sections. compileOption, and runOption. An optional kernelOption, and an optional timeOut can be selected also. 
 
-**compileOption hierachy**
+###**compileOption hierarchy**
+
+**compileOption** hierarchy defines the compile-time options of LLFI, including _instruction selector_, _register selector_, tracing options, etc. 
+_instruction selector_ and _register selector_ are used to specify the scope of fault injection. Through configuring these two selectors, user can constrain the potential locations where a fault may occur. 
+```
+compileOption:
+	### Required field ###
+    instSelMethod:
+        <content of inst selector>...
+    regSelMethod: <content of reg selector>...
+
+	### Optional field ###
+    tracingPropagation: True/False
+    tracingPropagationOption:
+		<content of tracing propagation option>
+	includeInjectionTrace:
+	    - forward
+	    - backward
+```
+
+####**instSelMethod**: Define the instruction selector
+**instSelMethod** is the block to define the instruction selector. It is located within the dictionary of **_compileOption_**. Below is the structure of this block:
+```
+    instSelMethod:
+      - <insttype/funcname/customInstselector>:
+          include:
+            - <inst types/func names/name of custom inst selector>
+          exclude:
+            - <inst types/func names>
+          options:
+            - <command line options for the inst selector>
+```
+
+#####_Built-in instruction selectors:_
+* **_insttype_**: to include/exclude certain types of instructions as fault injection targets. Lists are specified as described in _input_masterlist.yaml_.
+An example of instSelMethod block with _insttype_ instruction selector applied:
+```
+    instSelMethod:
+      - insttype:
+          include:
+            - all
+          exclude:
+            - ret
+```
+
+* **_funcname_**: to include/exclude certain list of functions as fault injection targets. Lists are specified as described in _input_masterlist.yaml_.
+An example of instSelMethod block with _funcname_ instruction selector applied:
+```
+    instSelMethod:
+      - funcname:
+          include:
+            - refresh_potential
+            - flow_cost
+            - flow_org_cost
+            - primal_feasible
+            - dual_feasible
+            - main
+            - getfree
+          exclude:
+            - dual_feasible
+            - main
+```
+
+#####_Custom instruction selectors:_
+LLFI also enables the user to specify a custom instruction selector to meet a specific scope of fault injection. Custom instruction selectors can be programmed and archived in LLFI llvm pass library so that user can specify it in _input.yaml_ to use it. LLFI also enables the user to add options to that specific instruction selector through LLVM command line interface.
+
+Custom instruction selectors are specified with option: **_customInstSelector_**, options passed to that selector are grouped in option: **__option__** under the name of **_customInstSelector_**. 
+
+* **_llfiindex_**: Here is an example with **_llfiindex_** instruction selector, with options **_injecttoindex_** to specify the static instructions with index=2293 and index=568 to the potential injection set.
+```
+    instSelMethod:
+      - customInstselector:
+          include:
+            - llfiindex
+          options:
+            - -injecttoindex=2293
+            - -injecttoindex=568
+```
+
+LLFI also ships with many ready-to-go custom instruction selectors, many examples can be found under _test_suite/_.
+
+####**regSelMethod**: Define the instruction selector
+**regSelMethod** is the block to define the register selector. It is located within the dictionary of **_compileOption_**. **regSelMethod**: can be **_regloc_** or  **_customregselector_**. Below is the structure of this block:
+```
+    regSelMethod: <regloc/customregselector>
+    
+    ### if regloc is selected as regSelMethod ###
+    regloc: dstreg/allsrcreg/srcreg1/srcreg2/srcreg3/srcreg4
+    
+    ### if customregselector is selected as regSelMethod ###
+    customRegSelector: <name of the custom register selector>
+```
+* **_regloc_**: if _regloc_ is selected as _regSelMethod_, this option will enabled to specify srcreg, dstreg etc... as described in _input_masterlist.yaml_, to include certain operands as fault injection register target.
+Example, select the destination register of the selected instructions as potential fault injection points:
+```
+    regSelMethod: regloc
+    regloc: dstreg
+```
+
+* **_customregselector_**: if _customregselector_ is selected as _regSelMethod_, this option is enabled to specify the custom register selector to select registers as fault injection register target.
+Example, use custom register selector: **_BufferOverflow(API)_** to select potential fault injection points from the selected instructions.
+```
+    regSelMethod: customregselector
+    customRegSelector: BufferOverflow(API)
+```
+
+####**tracingPropagation**: switch of tracing option
+
+-**tracingPropagation**, when set to True, turns on instruction tracing, which traces the dynamic instruction values of all instructions. This can be used to study the fault propagation at the instruction level.
+
+-**tracingPropagationOption**, works only when _tracingPropagation_ is set to True, controls the configuration of the tracing propagation function:
+
+* **maxTrace** accepts an integer that specifies how many instructions to trace after fault is injected during fault injection run.
+* **debugTrace** can be selected as true to include debug information during the instrumentation, usually set to False.
+* **generateCDFG**, set to True when the tracing results will be used in generating Control/Data Flow Graph.
+
+An example of **_tracingPropagation_** block:
+```
+    tracingPropagation: True # trace dynamic instruction values.
+
+    tracingPropagationOption:
+        maxTrace: 250
+        debugTrace: True/False
+        generateCDFG: True
+```
+
+####**includeInjectionTrace**: consider the backward/forward slice
+-**includeInjectionTrace** can be omitted or have -forward and/or -backward, to include forward/backward trace of the selected instructions above as fault injection targets.
+
+###**runOption hierarchy**
+**runOption** defines the run-time options of LLFI. An runOption dictionary may contain multiple number of **run** blocks, each one will be considered as one run-time configuration and results from different blocks will be grouped separately (remember the **_errorfile-run-m-n_** in **_llfi/error_output/_**). Each **run** block has following options. You can specify up to 6 options, ***numOfRuns*** is mandatory.
  
--`instSelMethod` can = insttype or = custominstselector
-* if insttype: specify include and exclude list as described in _input_masterlist.yaml_, to include/exclude certain types of instructions as fault injection targets.
-* if custominstselector: specify customInstSelector (and customInstSelectorOption), to use the custom instruction selector to select instructions as fault injection targets.
- 
--`regSelMethod` can = regloc or = customregselector
-* if regloc: specify srcreg, dstreg etc... as described in _input_masterlist.yaml_, to include certain operands as fault injection register target.
-* if customregselector: specify customRegSelector (and customRegSelectorOption), to use the custom register selector to select registers as fault injection register target.
+* ***numOfRuns***: This is self-explanatory.
+* ***fi_type***: type of faults to be injected. bitflip, _stuck_at_0_ , _stuck_at_1_ etc, default is bitflip. You can also develop custom fault types and specify them here.
+* ***fi_cycle***: The runtime cycle to do the fault injection; if not specified, LLFI will randomly pick one of total runtime cycles collected in the profiling run. We recommend you not to specify the option unless you know what you are doing (e.g. you are reproducing a fault injection experiment).
+* ***fi_reg_index***: The register index you intend to inject faults into. If not specified, LLFI will randomly pick one of the target registers of the selected instruction for fault injection. We recommend you not to specify the option unless you know what you are doing (e.g. you are reproducing a fault injection experiment).
+* ***fi_index***: The LLFI index you intend to inject faults into. NOTE here if you specify this option, LLFI will inject faults into every runtime instances of the specified instruction. Also NOTE that if you have specified fi_cyle, this option will not be used. If you want to inject randomly into ONLY ONE runtime instance of a specific instruction, use the custom instruction selector named `llfiindex` for compileOpt and fi_cycle for runtimeOpt. We recommend you not to specify the option unless you know what you are doing (e.g. you are reproducing a fault injection experiment).
+* ***fi_bit***: The bit you want to inject faults into. If not specified, LLFI will randomly pick one of the target register bits for fault injection. We recommend you not to specify the option unless you know what you are doing (e.g. you are reproducing a fault injection experiment).
+* ***fi_random_seed***: The random seed that is used by LLFI to choose the above parameters when they are not specified. You can set this to a fixed value if you want to reproduce a previous run. We recommend you not to specify the option unless you know what you are doing (e.g. you are reproducing a fault injection experiment).
 
--`includeInjectionTrace` can be omitted or have -forward and/or -backward, to include forward/backward trace of the selected instructions above as fault injection targets.
+An example of several runOption block:
+```
+runOption:
+    - run:
+        numOfRuns: 5
+        fi_type: bitflip
 
--`tracingPropagation`, when specified, turns on instruction tracing, which traces the dynamic instruction values of all instructions. This can be used to study the fault propagation at the instruction level.
-* maxTrace accepts an integer that specifies how many instructions to trace after fault is injected during fault injection run
-* debugTrace can be selected as true to include debug information during the instrumentation.
+	### define a specific cycle, reg_index and bit to reproduce a fault, note a specific timeOut value is set for this configuration ###
+    - run:
+        numOfRuns: 1
+        fi_type: bitflip
+        fi_cycle: 15574729
+        fi_index: 2293
+        fi_reg_index: 0
+        fi_bit: 49
+        fi_random_seed: 10 # Allows the random seed to be set to specific value
+        verbose: True # prints return code summary at end of injection
+        timeOut: 1000
 
-**For runOptions. You can specify up to 6 options. numOfRuns is mandatory.**
- 
-* numOfRuns: This is self-explanatory.
-* fi_type: type of faults to be injected. bitflip, _stuck_at_0_ , _stuck_at_1_ etc, default is bitflip. You can also develop custom fault types and specify them here.
-* fi_cycle: The runtime cycle to do the fault injection; if not specified, LLFI will randomly pick one of total runtime cycles collected in the profiling run. We recommend you not to specify the option unless you know what you are doing (e.g. you are reproducing a fault injection experiment).
-* fi_reg_index: The register index you intend to inject faults into. If not specified, LLFI will randomly pick one of the target registers of the selected instruction for fault injection. We recommend you not to specify the option unless you know what you are doing (e.g. you are reproducing a fault injection experiment).
-* fi_index: The LLFI index you intend to inject faults into. NOTE here if you specify this option, LLFI will inject faults into every runtime instances of the specified instruction. Also NOTE that if you have specified fi_cyle, this option will not be used. If you want to inject randomly into ONLY ONE runtime instance of a specific instruction, use the custom instruction selector named `llfiindex` for compileOpt and fi_cycle for runtimeOpt. We recommend you not to specify the option unless you know what you are doing (e.g. you are reproducing a fault injection experiment).
-* fi_bit: The bit you want to inject faults into. If not specified, LLFI will randomly pick one of the target register bits for fault injection. We recommend you not to specify the option unless you know what you are doing (e.g. you are reproducing a fault injection experiment).
-* fi_random_seed: The random seed that is used by LLFI to choose the above parameters when they are not specified. You can set this to a fixed value if you want to reproduce a previous run. We recommend you not to specify the option unless you know what you are doing (e.g. you are reproducing a fault injection experiment).
+	### define a specific cycle, reg_index but no bit position, a specific timeOut value is set ###
+    - run:
+        numOfRuns: 3
+        fi_type: stuck_at_1
+        fi_cycle: 2661577811
+        fi_index: 664
+        fi_reg_index: 0
+        timeOut: 1000
+```
 
-**kernelOption**
+###**kernelOption**
 If you wish to not be prompted by a confirmation screen whenever all runOptions are specified and numOfRuns is greater than 1, you may include the flag `-forceRun`. Remember that this will end up injecting exactly the same fault in each run. We recommend you not to specify the option unless you know what you are doing. 
 
-**timeOut**
-To specify a timeOut value for fault injection experiments. The timeOut value is used to decide whether the program hangs or not. We recommend specifying this to be high enough to ensure you don't get false positives.
+###**defaultTimeOut**
+To specify a ***defaultTimeOut*** value for all fault injection experiments EXCEPT another **_timeOut_** option is specified in a *runOption* dictionary. The ***defaultTimeOut/timeOut*** value is used to decide whether the program hangs or not. We recommend specifying this to be high enough to ensure you don't get false positives.
