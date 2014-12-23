@@ -221,7 +221,7 @@ An example of **_tracingPropagation_** block:
 -**includeInjectionTrace** can be omitted or have -forward and/or -backward, to include forward/backward trace of the selected instructions above as fault injection targets.
 
 ###**runOption hierarchy**
-**runOption** defines the run-time options of LLFI. An runOption dictionary may contain multiple number of **run** blocks, each one will be considered as one run-time configuration and results from different blocks will be grouped separately (remember the **_errorfile-run-m-n_** in **_llfi/error_output/_**). Each **run** block has following options. You can specify up to 6 options, ***numOfRuns*** is mandatory.
+**runOption** defines the run-time options of LLFI. An runOption dictionary may contain multiple number of **run** blocks, each one will be considered as one run-time configuration and results from different blocks will be grouped separately (remember the **_errorfile-run-m-n_** in **_llfi/error_output/_**). Each **run** block has following options. You can specify up to 9 options, ***numOfRuns*** is mandatory.
  
 * ***numOfRuns***: This is self-explanatory.
 * ***fi_type***: type of faults to be injected. bitflip, _stuck_at_0_ , _stuck_at_1_ etc, default is bitflip. You can also develop custom fault types and specify them here.
@@ -229,7 +229,9 @@ An example of **_tracingPropagation_** block:
 * ***fi_reg_index***: The register index you intend to inject faults into. If not specified, LLFI will randomly pick one of the target registers of the selected instruction for fault injection. We recommend you not to specify the option unless you know what you are doing (e.g. you are reproducing a fault injection experiment).
 * ***fi_index***: The LLFI index you intend to inject faults into. NOTE here if you specify this option, LLFI will inject faults into every runtime instances of the specified instruction. Also NOTE that if you have specified fi_cyle, this option will not be used. If you want to inject randomly into ONLY ONE runtime instance of a specific instruction, use the custom instruction selector named `llfiindex` for compileOpt and fi_cycle for runtimeOpt. We recommend you not to specify the option unless you know what you are doing (e.g. you are reproducing a fault injection experiment).
 * ***fi_bit***: The bit you want to inject faults into. If not specified, LLFI will randomly pick one of the target register bits for fault injection. We recommend you not to specify the option unless you know what you are doing (e.g. you are reproducing a fault injection experiment).
-* ***fi_random_seed***: The random seed that is used by LLFI to choose the above parameters when they are not specified. You can set this to a fixed value if you want to reproduce a previous run. We recommend you not to specify the option unless you know what you are doing (e.g. you are reproducing a fault injection experiment).
+* ***fi_num_bits***: specify the number of bits to flip for one faulty register. *ONLY* works when _fi_type_ is set to _bitflip_.
+* ***window_len***: specify the maximum number of dynamic instances between *TWO* consecutive faults.
+* ***timeOut***: use a different timeout value for this run block, instead of using a defaultTimeOut value (by default set to 500 seconds).
 
 An example of several runOption block:
 ```
@@ -246,8 +248,6 @@ runOption:
         fi_index: 2293
         fi_reg_index: 0
         fi_bit: 49
-        fi_random_seed: 10 # Allows the random seed to be set to specific value
-        verbose: True # prints return code summary at end of injection
         timeOut: 1000
 
 	### define a specific cycle, reg_index but no bit position, a specific timeOut value is set ###
