@@ -197,6 +197,8 @@ Example, use custom register selector: **_BufferOverflow(API)_** to select poten
     customRegSelector: BufferOverflow(API)
 ```
 
+Note if _customRegSelector_ is set to _Automatic_: `customRegSelector: Automatic`, LLFI will use the name of _customInstselector_ as the name of _customRegSelector_. This requires custom instruction selector and custom register selector to have the same name. Please refer to [How to Use LLFI to Inject Software Failures](https://github.com/DependableSystemsLab/LLFI/wiki/How-to-Use-LLFI-to-Inject-Software-Failures) for details.
+
 ####**tracingPropagation**: switch of tracing option
 
 -**tracingPropagation**, when set to True, turns on instruction tracing, which traces the dynamic instruction values of all instructions. This can be used to study the fault propagation at the instruction level.
@@ -225,6 +227,7 @@ An example of **_tracingPropagation_** block:
  
 * ***numOfRuns***: This is self-explanatory.
 * ***fi_type***: type of faults to be injected. bitflip, _stuck_at_0_ , _stuck_at_1_ etc, default is bitflip. You can also develop custom fault types and specify them here.
+**Note** if _fi_type_ is set to _AutoInjection_: `fi_type: AutoInjection`, LLFI will use the name of _customInstselector_ as the name of fault type. This requires a fault type share a same name with custom instruction selector exists. Please refer to [How to Use LLFI to Inject Software Failures](https://github.com/DependableSystemsLab/LLFI/wiki/How-to-Use-LLFI-to-Inject-Software-Failures) for details.
 * ***fi_cycle***: The runtime cycle to do the fault injection; if not specified, LLFI will randomly pick one of total runtime cycles collected in the profiling run. We recommend you not to specify the option unless you know what you are doing (e.g. you are reproducing a fault injection experiment).
 * ***fi_reg_index***: The register index you intend to inject faults into. If not specified, LLFI will randomly pick one of the target registers of the selected instruction for fault injection. We recommend you not to specify the option unless you know what you are doing (e.g. you are reproducing a fault injection experiment).
 * ***fi_index***: The LLFI index you intend to inject faults into. NOTE here if you specify this option, LLFI will inject faults into every runtime instances of the specified instruction. Also NOTE that if you have specified fi_cyle, this option will not be used. If you want to inject randomly into ONLY ONE runtime instance of a specific instruction, use the custom instruction selector named `llfiindex` for compileOpt and fi_cycle for runtimeOpt. We recommend you not to specify the option unless you know what you are doing (e.g. you are reproducing a fault injection experiment).
