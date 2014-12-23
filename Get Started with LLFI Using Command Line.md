@@ -1,3 +1,4 @@
+
 ## Overview
 This page describes the procedure of performing fault injections on the target program. The first part of the page is a description of the procedure. However, since the whole procedure relies on a configuration script named _input.yaml_, we will describe the parameters in _input.yaml_ in the second part of the page.
 
@@ -8,18 +9,77 @@ LLFI also provides a tool named `compiletoIR` under _< LLFI_DST_ROOT >/tools/_ t
 
 The procedure contains 3 main steps, and each of which is coded in a separate file. Here is a brief description of each step/file:
 
-**1) instrument**:
+###**1) instrument**:
+
 The script exists under _< LLFI_DST_ROOT >/bin/_. The goal of the script is to instrument the input IR file with function calls to profiling and fault injection libraries and get the transformed IR files ( _*-profiling.ll_ and _*-faultinjection.ll_). After that, the script can also generate profiling executable ( _*-profiling.exe_ ) and fault injection executable ( _*-faultinjection.exe_ ). The script requires the _input.yaml_ under the same directory as input IR file, and generates the instrumented IR files (and executables) under a subdirectory (default: _llfi/_ ). More details can be found by running `instrument --help`.
 
 This should be run whenever changes are made to `compileOption` in _input.yaml_.
 
-**2) profile**:
-The script exists under _< LLFI_DST_ROOT >/bin/_. The script executes the profiling executable that is generated in step 1), and produces _llfi.prof.stat.txt_ which will be used by the fault injection executable. To run this, you need to sit at the parent directory of the profiling exeuctable ( _*-profiling.exe_ ), which is the same directory as input IR file if you haven't moved files after step 1). More details can be found by running `profile --help`. NOTE: If you call this script from the command line, your first argument should be --CLI. 
+Example:
+```
+<LLFI_DST_ROOT>/bin/instrument -l<shared_library> --readable factorial.ll
+```
+The command above will create a folder _llfi/_ under the directory of _sample.ll_ to store the **generated instrumented IR code _(factorial-profiling.ll, factorial-faultinjection.ll)_** and **executables _(factorial-profiling.exe, factorial-faultinjection.exe)_**. 
 
-**3) injectfault**:
-The script exists under _< LLFI_DST_ROOT >/bin/_. The script executes the fault injection executable that is generated in step 1). To run this, you need to sit at the parent directory of the fault injection exeuctable ( _*-faultinjection.exe_ ), which is the same directory as input IR file if you haven't moved files after step 1). More details can be found by running `injectfault --help`. To run this, _input.yaml_ must contain parameters under `runOption` Please see below for the _input.yaml_ guide. NOTE: If you call this script from the command line, your first argument should be --CLI. 
+Another generated file under _llfi/_ is _factorial-llfi_index.bc_. This is same to the original IR code _factorial.ll_ except _llfi_index_ is added to each instruction to identify the instructions. This file can be used in helping fault analysis and specifying a set of instructions as injection targets.
+
+Under the same directory of _factorial.ll_ (the parent directory of _llfi/_), **_llfi.config.compiletime.txt_** is created as an output file of LLFI's LLVM passes. It contains the description of the current failure class, failure mode and other compile-time information may be used in GUI. 
+
+**llfi.stat.totalindex.txt** stores the total number of static instructions labeled as candidates of fault injection.
+
+ **llfi.stat.graph.dot** will be generated if _tracingPropagation_ is set to True in the _input.yaml_. It is used in tracing analysis of the fault propagation.
+ 
+**Option _--readable_** means the generated IR code will be in readable format, namly _.ll_ files. The input IR code can be either in readable _(.ll)_ or non-readable format _(.bc)_.
+**Option _-l< shared_library >_** specifies the shared libraries required for the program _(sample.ll)_ to link/run. It follows the same usage manner of common compilers. **_-L_ option** is also provided to specify the search directories of shared libraries.
+
+###**2) profile**:
+The script exists under _< LLFI_DST_ROOT >/bin/_. The script executes the profiling executable that is generated in step 1), and produces _llfi.prof.stat.txt_ which will be used by the fault injection executable. (**DEPRECATE:** To run this, you need to sit at the parent directory of the profiling exeuctable ( _*-profiling.exe_ ), which is the same directory as input IR file if you haven't moved files after step 1)). More details can be found by running `profile --help`. (**DEPRECATE:** NOTE: If you call this script from the command line, your first argument should be --CLI. )
+
+Example:
+```
+<LLFI_DST_ROOT>/bin/profile ./llfi/factorial-profiling.exe 6
+```
+
+The command above will profile the executable: _factorial-profiling.exe_ with _6_ as the argument.
+After _profile_ the program, you should find following files under the same directory of _factorial.ll_:
+
+**llfi.stat.prof.txt**: stores the total number of dynamic counts of potential injection points. If the _total_cycle_ in this file is equal to zero, it means no potential injections points are found so that no injection can be done upon the targeting IR code with current compile-time options.
+
+Under _llfi/_, following files should be generated:
+
+**baseline/golden_std_output**: stores the output of the targeting program which is printed to the stander output of the terminal.
+**baseline/< output file name >.prof.< file extension >** (dependent): This file will be generated if the targeting program has output file saved to disk. LLFI monitors the directory of the targeting IR (_factoral.ll_ not _llfi/_) and treat all generated files during profiling phase as output files of the targeting program and stores them under _llfi/baseline/_. 
+**baseline/llfi.stat.trace.prof.txt**: this file will be generated if _tracingPropagation_ is set to True in the input.yaml. It stores the records the trace all the dynamic instructions. It is used in trace analysis.
+**prog_input/< program input files >**: LLFI will examine the arguments of the program and if they are files, LLFI will stored them under _llfi/prog_input_ in case the target program removing the input file after running.
+
+
+###**3) injectfault**:
+The script exists under _< LLFI_DST_ROOT >/bin/_. The script executes the fault injection executable that is generated in step 1). (**DEPRECATE:** To run this, you need to sit at the parent directory of the fault injection exeuctable ( _*-faultinjection.exe_ ), which is the same directory as input IR file if you haven't moved files after step 1)). More details can be found by running `injectfault --help`. To run this, _input.yaml_ must contain parameters under `runOption` Please see below for the _input.yaml_ guide. (**DEPRECATE:** NOTE: If you call this script from the command line, your first argument should be --CLI). 
 
 These scripts should be run in order initially for each target IR file. After compilation of the target program, and the creation of the profiling and fault injection executables, you may choose to only run `injectfault` to test different fault injections. However, if you need to make changes on the `compileOption` in _input.yaml_ (e.g. Inject into different sets of instructions.), you need to restart the procedure from step 1)
+
+Example:
+```
+<LLFI_DST_ROOT>/bin/injectfault ./llfi/factorial-faultinjection.exe 6
+```
+
+The command above will initiate fault injection experiment with specified times _(defined as numOfRuns in the runOption of input.yaml)_ of faulty runs.
+
+After it finishes, following files will generated:
+
+**llfi.config.runtime.txt**: It stores the description of the run-time option of LLFI. It is referred by the run-time library of LLFI to determine when/where/how to inject a fault. It also can be used in GUI and later analysis, but not recommended as it may be rewritten several times during faulty runs and only the information of the last one will remain in this file.
+**llfi/error_output/**: The files under this directory are numbered according to the order of faulty runs and stores the error messages from the corresponding runs. For example, _errorfile-run-m-n_ stores the error message returned from the _n_ th run of the _m_ th _runOption_ defined in the input.yaml. Common error messages are _Program crashed_ with a return code or _Program hang_. 
+**llfi/std_output/**: The files under this directory stores the standard output of the faulty runs. The names of the files follow the same manner as the files in _llfi/error_output_.
+**llfi/prog_output**: The files under this directory stores the output saved to the disk of the faulty runs. The names of the files follow the same manner as the files in _llfi/error_output_.
+
+**llfi/llfi_stat_output/llfi.stat.fi.injectedfaults._m_-_n_.txt**: These files store important information of the injected fault for each faulty run. The names of these files also follow the same manner as the files in _llfi/error_output_. Each file contains the detailed low-level information of the injected fault of its corresponding faulty run. Here is an example of its content:
+
+```
+FI stat: fi_type=bitflip, fi_index=1998, fi_cycle=1523447, fi_reg_index=0, fi_reg_width=64, fi_bit=47, opcode=getelementptr
+```
+The message above shows that this injection is done with _bitflip_ type fault, the llfi\_index of the static instruction being corrupted is 1998, the injection is done at dynamic counts: 1523447, the corrupted register is the destination register of selected instruction. The target register is 64-bit wide, the flipped bit is 47th bit. The opcode of the selected instruction is _getelementptr_ (An LLVM IR instruction type).
+
+**llfi/llfi_stat_output/llfi.stat.trace._m_-_n_.txt**: These files are tracing records of the corresponding faulty runs. These are generated if _tracingPropagation_ is set to True and used later in trace analysis.
 
 
 ##_input.yaml_ parameters
