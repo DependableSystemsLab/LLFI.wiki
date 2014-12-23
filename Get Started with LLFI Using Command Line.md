@@ -75,9 +75,9 @@ After it finishes, following files will generated:
 **llfi/llfi_stat_output/llfi.stat.fi.injectedfaults._m_-_n_.txt**: These files store important information of the injected fault for each faulty run. The names of these files also follow the same manner as the files in _llfi/error_output_. Each file contains the detailed low-level information of the injected fault of its corresponding faulty run. Here is an example of its content:
 
 ```
-FI stat: fi_type=bitflip, fi_index=1998, fi_cycle=1523447, fi_reg_index=0, fi_reg_width=64, fi_bit=47, opcode=getelementptr
+FI stat: fi_type=bitflip, fi_index=1998, fi_cycle=1523447, fi_reg_index=0, fi_reg_pos=2 fi_reg_width=64, fi_bit=47, opcode=getelementptr
 ```
-The message above shows that this injection is done with _bitflip_ type fault, the llfi\_index of the static instruction being corrupted is 1998, the injection is done at dynamic counts: 1523447, the corrupted register is the destination register (0: destination register, 1: first source register, 2: second source register ...) of selected instruction. The target register is 64-bit wide, the flipped bit is 47th bit. The opcode of the selected instruction is _getelementptr_ (An LLVM IR instruction type).
+The message above shows that this injection is done with _bitflip_ type fault (fi_type), the llfi\_index of the static instruction being corrupted is 1998 (fi_index), the injection is done at dynamic counts: 1523447 (fi_cycle), the corrupted register is the first potential fault injection register of the selected instruction (fi_reg_index) and is the 2nd source register (fi_reg_pos -> 0: destination register, 1: first source register, 2: second source register ...). The target register is 64-bit wide (fi_reg_width), the flipped bit is 47th bit (fi_bit). The opcode of the selected instruction is _getelementptr_, an LLVM IR instruction type, (opcode).
 
 **llfi/llfi_stat_output/llfi.stat.trace._m_-_n_.txt**: These files are tracing records of the corresponding faulty runs. These are generated if _tracingPropagation_ is set to True and used later in trace analysis.
 
