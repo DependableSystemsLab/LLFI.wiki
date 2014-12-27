@@ -90,6 +90,18 @@ A few things to note about yaml formating is that you must use spaces instead of
 _input_masterlist.yaml_ under _< LLFI_SRC_ROOT >/bin/_ is provided as a guide that contains all possible input keys and values that will be described below. It will be a useful reference for constructing your own _input.yaml_. There is a sample _input.yaml_ is provided as _sample_input.yaml_ also.
 
 The input.yaml file can be thought of as having 2 mandatory sections. compileOption, and runOption. An optional kernelOption, and an optional timeOut can be selected also. 
+Here is the top hierarchy of an input.yaml file, we will go through each block in the following paragraphs:
+```
+compileOption:
+	<compile-time options>
+runOption:
+	- run:
+	    <run-time options>
+	[- run:
+	    <run-time options>]
+defaultTimeOut: <default time out value>
+kernelOption: True/False
+```
 
 ###**compileOption hierarchy**
 
@@ -223,7 +235,7 @@ An example of **_tracingPropagation_** block:
 -**includeInjectionTrace** can be omitted or have -forward and/or -backward, to include forward/backward trace of the selected instructions above as fault injection targets.
 
 ###**runOption hierarchy**
-**runOption** defines the run-time options of LLFI. An runOption dictionary may contain multiple number of **run** blocks, each one will be considered as one run-time configuration and results from different blocks will be grouped separately (remember the **_errorfile-run-m-n_** in **_llfi/error_output/_**). Each **run** block has following options. You can specify up to 9 options, ***numOfRuns*** is mandatory.
+**runOption** defines the run-time options of LLFI. An runOption dictionary may contain ***multiple number*** of **run** blocks, each one will be considered as one run-time configuration and results from different blocks will be grouped separately (remember the **_errorfile-run-m-n_** in **_llfi/error_output/_**). Each **run** block has following options. You can specify up to 9 options, ***numOfRuns*** is mandatory.
  
 * ***numOfRuns***: This is self-explanatory.
 * ***fi_type***: type of faults to be injected. bitflip, _stuck_at_0_ , _stuck_at_1_ etc, default is bitflip. You can also develop custom fault types and specify them here.
