@@ -99,8 +99,9 @@ runOption:
 	    <run-time options>
 	[- run:
 	    <run-time options>]
-defaultTimeOut: <default time out value>
-kernelOption: True/False
+[defaultTimeOut: <default time out value>]
+[kernelOption:
+	- forceRun]
 ```
 
 ###**compileOption hierarchy**
