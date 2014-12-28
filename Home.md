@@ -23,6 +23,9 @@ Describes the overall working flow of LLFI. This is good for you to understand h
 
 Describes the input necessary to create program instruction traces, and how to use the tools available to analyze error propagation using the traces. The instruction trace here is the dumped runtime values of all instructions in the provided program.
 
+[[Failure Auto Scan and Batch Mode Scripts|Failure-Auto-Scan-and-Batch-Mode-Scripts]]
+
+Describe how to use auto scan tools of LLFI to find applicable failure modes and how to use batch mode script to inject a list of software failures.
 
 ### Documentation for some custom fault injection instruction/register selectors and injectors
 * [[How to Use llfiindex Fault Injection Instruction Selector|How-to-Use-llfiindex-Fault-Injection-Instruction-Selector]]
