@@ -43,3 +43,7 @@ Describes how to create a customized fault injector. The fault injector is used 
 [[How to Modify the Execution Cycles of Certain Instruction Types|How-to-Modify-the-Execution-Cycles-of-Certain-Instruction-Types]]
     
 Describes how to change the execution cycles of certain instructions types. Note the 'change' here means changes in the statistics, rather than changes in the 'real' execution cycles.
+
+[[How to Use the Test Suite of LLFI|Test-Suite-for-Regression-Test]]
+
+Describes how to use the test suite of LLFI. Regression test is required for developing LLFI whenever new changes are added to the repository.
