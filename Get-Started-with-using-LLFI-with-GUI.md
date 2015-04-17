@@ -12,27 +12,39 @@ The procedure contains the following steps once the file or project is uploaded:
 
 [[gui-images/02_compile.png]]
 
-**2) Instrument**: Once the intermediate representation (IR) file is created click on "Instrument" button. The instrument dialog box will open, where the user can select the configuration parameters (input.yaml).  
+**2) Instrument**: Once the intermediate representation (IR) file is created click on "Instrument" button. The instrument dialog box will open, where the user can select the configuration parameters (input.yaml). Instead of creating a new configuration, the user can also upload any .yaml file (correct format) by clicking on "Select Profile…" button.  
 
-For Hardware Faults Injection, select 'Hardware Injection', then select the Instruction Type, Register Location and trace options before clicking the "Instrument" button in the dialog box. The user can also upload any .yaml file (correct format) by clicking on "Select Profile…" button. The figure below is an example of Instrument interface.
+For Hardware Faults Injection, select 'Hardware Injection', then select the Instruction Type, Register Location and trace options before clicking the "Instrument" button in the dialog box. The figure below is an example of a Hardware Faults Instrument interface.
 
 [[gui-images/03_instrument-hardware.png]]
 
-For Software Faults Injection, select 'Software Injection'
+For Software Failures Injection, select 'Software Injection', then select one or more failures type and trace options before clicking the "Instrument" button in the dialog box. Available software failures are scanned using [Software Failure Auto Scan](https://github.com/DependableSystemsLab/LLFI/wiki/Failure-Auto-Scan-and-Batch-Mode-Scripts#2-software-failure-auto-scan). If more than one software failures are selected, the [Batch Mode Script](https://github.com/DependableSystemsLab/LLFI/wiki/Failure-Auto-Scan-and-Batch-Mode-Scripts#batch-mode-scripts) will be used instead. The figure below is an example of a Software Failures Instrument interface.
 
-[[gui-images/03_instrument-software.png]]
+[[gui-images/04_instrument-software.png]]
 
-**3) Profiling**:After instrumentation, click on the "Profiling" button. However if the program requires any command line inputs, provide them in the "Command Line Input" text box before clicking "Profiling". Profiling displays the No.of.Index and No.of.Cycle on the Profiling Status tab in the bottom pane. The figure below is a successful completion of profiling.
+**3) Profiling**:After instrumentation, click on the "Profiling" button. However if the program requires any command line inputs, provide them in the "Command Line Input" text box before clicking "Profiling". Profiling displays the No.of.Index and No.of.Cycle on the Profiling Status tab in the bottom pane. 
 
-![profiling](https://cloud.githubusercontent.com/assets/5742761/3418738/6081dba2-fe4d-11e3-92fd-c2a74fa564c6.jpg)
+The figure below is a successful completion of hardware faults profiling.
 
-**4) Runtime Options**: Click on the "Runtime Options" to configure the fault injection. The user should provide Number of Runs and Fault injection type (mandatory), while other inputs are optional. The user can also save the profile by checking the "Save Profile" checkbox before clicking "Submit". If the user uploaded a .yaml file with the runtime options then this step could be skipped. Click on the "Delete Run" button to delete a runtime option. The figure below is a screenshot of Runtime Options interface.
+[[gui-images/05-profiling-hardware]]
+
+The figure below is a successful completion of software failures profiling.
+
+[[]]
+
+**4) Runtime Options**: Click on the "Runtime Options" to configure the fault injection. The user can also save the profile by checking the "Save Profile" checkbox before clicking "Submit". If the user uploaded a .yaml file with the runtime options then this step could be skipped. Click on the "Delete Run" button to delete a runtime option. 
+
+For Hardware Faults Injection, the user should provide Number of Runs and Fault injection type (mandatory), while other inputs are optional. The figure below is a screenshot of Hardware Runtime Options interface.
 
 ![runtimeoptions](https://cloud.githubusercontent.com/assets/5742761/3418743/86f0e030-fe4d-11e3-99b1-5a45f11e4417.jpg)
+
+For Software Failures Injection, the user should provide Number of Runs (mandatory), while other inputs are optional. The figure below is a screenshot of Software Runtime Options interface.
 
 **5) Fault Injection**:Click on the "Inject Fault" button  to perform fault injection. When fault injection is completed click on the "Fault Injection Status" and "Fault Summary" tabs to view the result of the fault injections. The figure below is a screenshot of a completion of "Inject Fault", you can also see the "Fault Injection Status" table in the figure.
 
 ![injectfault](https://cloud.githubusercontent.com/assets/5742761/3418756/c18b596e-fe4d-11e3-8770-5b38b051d5f6.jpg)
+
+For Software Failure Injection, if you have selected multiple software failures, you can also filter the result by the type of failure.
 
 **6) Trace Graph**:Click on the "Trace Graph" button  to trace the fault propagation. After fault injection is completed, click on the "Fault Injection Status" tabs to select the runs to you want to trace. After selecting the runs you want to trace and clicking on the "Trace Graph" button, a trace graph window will pop up. The trace graph contains the flow of the LLVM IR instructions, and the mapping information of LLVM IR instructions to the C source code (if applicable). The tracegraph can be viewed using your system's default PDF viewer or the zgr viewer, if you installed it. The figure below is a screenshot of a sample trace graph.
 ![traceexample](https://cloud.githubusercontent.com/assets/5742761/3417905/fa26d618-fe3e-11e3-91ac-14b5529069b4.jpg). 
@@ -40,7 +52,7 @@ For Software Faults Injection, select 'Software Injection'
 You can also view a textual summary of differences between the golden run and the fault injected run(s) by clicking the checkbox "Show Graph Output Text". This will open up the text file containing the differences in the default text viewer. This feature is especially useful for large programs where the graph may take a long time to render. 
 
 ###SDC Option:
-By default the SDC's are reported by making a diff between the  std_outputfile and the golden_output. The user can customize the way SDC are generated by writing a script and provide the path of the script to the environment variable "COMPARE".
+By default the SDC's are reported by making a diff between the std_outputfile and the golden_output. The user can customize the way SDC are generated by writing a script and provide the path of the script to the environment variable "COMPARE".
 
 ### Building From GUI Source Code:
-The user can update and create a new jar file by executing the ant file "build.xml" in Gui_SourceCode ($ ant  jar). The LLFI ./setup also automatically updates the jar file. Also make sure that the Gui input files such as instruction_list.txt, register_list.txt, fault_type.txt, customInstruction_list.txt and customRegister_list.txt are copied to the destination where the .jar file is created - this is also done by ./setup automatically. The path of the JavaFx jar file should also be correctly mentioned in the build.xml.
+The user can update and create a new jar file by executing the ant file "build.xml" in Gui_SourceCode ($ ant  jar). The LLFI ./setup also automatically updates the jar file. Also make sure that the Gui input files such as instruction_list.txt, register_list.txt, fault_type.txt, customInstruction_list.txt, customSoftwareFault_list.txt, and customRegister_list.txt are copied over to LLFI_BUILD_ROOT/gui/config - this is also done by ./setup automatically. The path of the JavaFx jar file should also be correctly mentioned in the build.xml.
