@@ -8,4 +8,4 @@
 
 5. There are some sample fault injectors in _< LLFI_SRC_ROOT >/runtime_lib/CommonFaultInjectors.cpp_. Play it first to get an idea.
 
-6. [GUI] To get the custom fault injector to show up in the LLFI GUI, add the name of the fault injector, exactly as registered, to the file < LLFI_SRC_ROOT >/gui/config/customInstruction_list.txt (for Hardware Fault) or < LLFI_SRC_ROOT >/gui/config/customSoftwareFault_list.txt (for Software Fault).
+6. (**DEPRECATE:** )[GUI] To get the custom fault injector to show up in the LLFI GUI, add the name of the fault injector, exactly as registered, to the file LLFI_SRC_ROOT/LLFI-GUI/faultType.txt
