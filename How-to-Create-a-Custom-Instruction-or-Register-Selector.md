@@ -60,7 +60,7 @@ Note for both Hardware and Software Fault Instruction Selectors, **_info["inject
 
 There is a sample instruction selector in _SampleFIInstselector.cpp_, and a LLFI index based instruction selector in _LLFIIndexFIInstSelector.cpp_. Play with them first to get an idea.
 
-(**DEPRECATE:** )[GUI] To get the custom instruction selector to show up in the LLFI GUI, add the name of the selector, exactly as registered, to the file LLFI_SRC_ROOT/LLFI-GUI/customInstruction-list.txt
+[GUI] To get the custom instruction selector to show up in the LLFI GUI, add the name of the selector, exactly as registered, to the file LLFI_SRC_ROOT/gui/config/customInstruction_list.txt (for Hardware Fault) or LLFI_SRC_ROOT/gui/config/customSoftwareFault_list.txt (for Software Fault).
 
 ## How to create a custom register selector
 
@@ -74,4 +74,4 @@ There is a sample instruction selector in _SampleFIInstselector.cpp_, and a LLFI
 
 5. There is a sample register selector in _SampleFIRegSelector.cpp_. Play it first to get an idea.
 
-6. (**DEPRECATE:** )[GUI] To get the custom register selector to show up in the LLFI GUI, add the name of the selector, exactly as registered, to the file LLFI_SRC_ROOT/LLFI-GUI/customRegister-list.txt
+6. [GUI] To get the custom register selector to show up in the LLFI GUI, add the name of the selector, exactly as registered, to the file LLFI_SRC_ROOT/gui/config/customRegister_list.txt
