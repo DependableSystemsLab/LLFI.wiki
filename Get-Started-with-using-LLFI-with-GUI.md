@@ -1,20 +1,26 @@
 ##Overview
-Here we describe the procedure for performing fault injections in LLFI using GUI. We provide step by step  instruction to inject fault and to view the results. 
+Here we describe the procedure for performing fault injections in LLFI using the GUI. We provide step-by-step  instructions to inject fault and to view the results. 
 
-##Fault Injection Procedure using GUI
-The first step is to select the target program for fault injection. The user can upload any C/C++ source file by selecting; File->Open->Select. It also possible to directly upload the intermediate representation (IR) file with .ll file extension. The Figure below is a screenshot for opening files.
+##Fault Injection Procedure using the GUI
+The first step is to select the target program for fault injection. The user can upload any standalone C/C++ source file by selecting; File->Open File, and any C/C++ project by selecting; File->Import Project. It is also possible to directly upload the intermediate representation (IR) file with .ll file extension. The figure below is a screenshot for opening a single file. 
 
-![openfile](https://cloud.githubusercontent.com/assets/5742761/3418697/9dceadb0-fe4c-11e3-83e7-b8bad2f621cd.jpg)
+[[gui-images/01_openfile.png]]
 
-The procedure contains the following steps once the file is uploaded: 
+The procedure contains the following steps once the file or project is uploaded: 
 
-**1) Compile To IR**: If a C/C++ source file is uploaded then click on the "Compile To IR" button.  When the program is successfully compiled then a success message with the name of IR file that is created will be displayed. If IR file is uploaded then this step will be skipped. The figure below is a screenshot of a successful completion of "Compile To IR".
+**1) Compile To IR**: If a C/C++ source file or project is uploaded then click on the "Compile To IR" button.  When the program is successfully compiled then a success message with the name of IR file that is created will be displayed. If IR file is uploaded then this step will be skipped. The figure below is a screenshot of a successful completion of "Compile To IR".
 
-![compiletoir](https://cloud.githubusercontent.com/assets/5742761/3418701/d24f23da-fe4c-11e3-8be5-02fae1f13323.jpg)
+[[gui-images/02_compile.png]]
 
-**2) Instrument**: Once the intermediate representation (IR) file is created click on "Instrument" button. The instrument dialog box will open, where the user can select the configuration parameters (input.yaml).  Select the Instruction Type, Register Location and trace options before clicking the "Instrument" button in the dialog box. The user can also upload any .yaml file (correct format) by clicking on "Select Profile…" button. The figure below is an example of Instrument interface.
+**2) Instrument**: Once the intermediate representation (IR) file is created click on "Instrument" button. The instrument dialog box will open, where the user can select the configuration parameters (input.yaml).  
 
-![instrument](https://cloud.githubusercontent.com/assets/5742761/3418716/0b90475a-fe4d-11e3-824c-932c6f77a464.jpg)
+For Hardware Faults Injection, select 'Hardware Injection', then select the Instruction Type, Register Location and trace options before clicking the "Instrument" button in the dialog box. The user can also upload any .yaml file (correct format) by clicking on "Select Profile…" button. The figure below is an example of Instrument interface.
+
+[[gui-images/03_instrument-hardware.png]]
+
+For Software Faults Injection, select 'Software Injection'
+
+[[gui-images/03_instrument-software.png]]
 
 **3) Profiling**:After instrumentation, click on the "Profiling" button. However if the program requires any command line inputs, provide them in the "Command Line Input" text box before clicking "Profiling". Profiling displays the No.of.Index and No.of.Cycle on the Profiling Status tab in the bottom pane. The figure below is a successful completion of profiling.
 
