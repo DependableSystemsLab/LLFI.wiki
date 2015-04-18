@@ -1,5 +1,5 @@
 ##Overview
-Here we describe the procedure for performing fault injections in LLFI using the GUI. We provide step-by-step  instructions to inject fault and to view the results. 
+Here we describe the procedure for performing fault injections in LLFI using the GUI. We provide step-by-step instructions to inject fault and to view the results. The process differs slightly for Hardware/Software Injection and the differences are described below.
 
 ##Fault Injection Procedure using the GUI
 The first step is to select the target program for fault injection. The user can upload any standalone C/C++ source file by selecting; File->Open File, and any C/C++ project by selecting; File->Import Project. It is also possible to directly upload the intermediate representation (IR) file with .ll file extension. The figure below is a screenshot for opening a single file. 
@@ -14,7 +14,7 @@ The procedure contains the following steps once the file or project is uploaded:
 
 **2) Instrument**: Once the intermediate representation (IR) file is created click on "Instrument" button. The instrument dialog box will open, where the user can select the configuration parameters (input.yaml). Instead of creating a new configuration, the user can also upload any .yaml file (correct format) by clicking on "Select Profile…" button.  
 
-For Hardware Faults Injection, select 'Hardware Injection', then select the Instruction Type, Register Location and trace options before clicking the "Instrument" button in the dialog box. The figure below is an example of a Hardware Faults Instrument interface.
+For Hardware Faults Injection, select "Hardware Injection", then select the Instruction Type, Register Location and trace options before clicking the "Instrument" button in the dialog box. The figure below is an example of a Hardware Faults Instrument interface.
 
 [[gui-images/03_instrument-hardware.png]]
 
@@ -26,28 +26,31 @@ For Software Failures Injection, select 'Software Injection', then select one or
 
 The figure below is a successful completion of hardware faults profiling.
 
-[[gui-images/05-profiling-hardware]]
+[[gui-images/05_profiling-hardware.png]]
 
 The figure below is a successful completion of software failures profiling.
 
-[[]]
+[[gui-images/06_profiling-software.png]]
 
 **4) Runtime Options**: Click on the "Runtime Options" to configure the fault injection. The user can also save the profile by checking the "Save Profile" checkbox before clicking "Submit". If the user uploaded a .yaml file with the runtime options then this step could be skipped. Click on the "Delete Run" button to delete a runtime option. 
 
 For Hardware Faults Injection, the user should provide Number of Runs and Fault injection type (mandatory), while other inputs are optional. The figure below is a screenshot of Hardware Runtime Options interface.
 
-![runtimeoptions](https://cloud.githubusercontent.com/assets/5742761/3418743/86f0e030-fe4d-11e3-99b1-5a45f11e4417.jpg)
+[[gui-images/07_runtime-hardware.png]]
 
 For Software Failures Injection, the user should provide Number of Runs (mandatory), while other inputs are optional. The figure below is a screenshot of Software Runtime Options interface.
 
-**5) Fault Injection**:Click on the "Inject Fault" button  to perform fault injection. When fault injection is completed click on the "Fault Injection Status" and "Fault Summary" tabs to view the result of the fault injections. The figure below is a screenshot of a completion of "Inject Fault", you can also see the "Fault Injection Status" table in the figure.
+[[gui-images/08_runtime-software.png]]
 
-![injectfault](https://cloud.githubusercontent.com/assets/5742761/3418756/c18b596e-fe4d-11e3-8770-5b38b051d5f6.jpg)
+**5) Fault Injection**:Click on the "Inject Fault" button  to perform fault injection. When fault injection is completed click on the "Fault Injection Status" and "Fault Summary" tabs to view the result of the fault injections. For Software Failure Injection, if you have selected multiple software failures, you can also filter the results ("Fault Injection Status" and "Fault Summary") by the type of failure by the dropdown menu in the bottom right corner.
 
-For Software Failure Injection, if you have selected multiple software failures, you can also filter the result by the type of failure.
+The figure below is a screenshot of a completion of a Hardware "Inject Fault", you can also see the "Fault Injection Status" table in the figure.
+
+[[gui-images/09_injectfault-hardware.png]]
 
 **6) Trace Graph**:Click on the "Trace Graph" button  to trace the fault propagation. After fault injection is completed, click on the "Fault Injection Status" tabs to select the runs to you want to trace. After selecting the runs you want to trace and clicking on the "Trace Graph" button, a trace graph window will pop up. The trace graph contains the flow of the LLVM IR instructions, and the mapping information of LLVM IR instructions to the C source code (if applicable). The tracegraph can be viewed using your system's default PDF viewer or the zgr viewer, if you installed it. The figure below is a screenshot of a sample trace graph.
-![traceexample](https://cloud.githubusercontent.com/assets/5742761/3417905/fa26d618-fe3e-11e3-91ac-14b5529069b4.jpg). 
+
+[[gui-images/10_traceexample.png]]
 
 You can also view a textual summary of differences between the golden run and the fault injected run(s) by clicking the checkbox "Show Graph Output Text". This will open up the text file containing the differences in the default text viewer. This feature is especially useful for large programs where the graph may take a long time to render. 
 
