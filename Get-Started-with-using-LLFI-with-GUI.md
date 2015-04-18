@@ -2,7 +2,9 @@
 Here we describe the procedure for performing fault injections in LLFI using the GUI. We provide step-by-step instructions to inject fault and to view the results. The process differs slightly for Hardware/Software Injection and the differences are described below.
 
 ##Fault Injection Procedure using the GUI
-The first step is to select the target program for fault injection. The user can upload any standalone C/C++ source file by selecting; File->Open File, and any C/C++ project by selecting; File->Import Project. It is also possible to directly upload the intermediate representation (IR) file with .ll file extension. The figure below is a screenshot for opening a single file. 
+The first step is to select the target program for fault injection. The user can upload any standalone C/C++ source file by selecting; File->Open File, and any C/C++ project by selecting; File->Import Project. It is also possible to directly upload the intermediate representation (IR) file with .ll file extension. 
+
+The figure below is a screenshot for opening a single file. 
 
 [[gui-images/01_openfile.png]]
 
@@ -38,7 +40,11 @@ For Software Failures Injection, the user should provide Number of Runs (mandato
 
 [[gui-images/08_runtime-software.png]]
 
-**5) Fault Injection**: Click on the "Inject Fault" button to perform fault injection. When fault injection is completed click on the "Fault Injection Status" and "Fault Summary" tabs to view the result of the fault injections. For Software Failure Injection, if you have selected multiple software failures, you can also filter the results ("Fault Injection Status" and "Fault Summary") by the type of failure by the dropdown menu in the bottom right corner.
+**5) Fault Injection**: Click on the "Inject Fault" button to perform fault injection. When fault injection is completed click on the "Fault Injection Status" and "Fault Summary" tabs to view the result of the fault injections. 
+
+For Software Failure Injection, if you have selected multiple software failures, you can also filter the results ("Fault Injection Status" and "Fault Summary") by the type of failure in the dropdown menu at the bottom right corner of the GUI.
+
+[[gui-images/11_selectresult-software.png]]
 
 The figure below is a screenshot of a completion of a Hardware "Inject Fault", you can also see the "Fault Injection Status" table in the figure.
 
