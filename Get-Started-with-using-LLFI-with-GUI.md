@@ -8,7 +8,7 @@ The first step is to select the target program for fault injection. The user can
 
 The procedure contains the following steps once the file or project is uploaded: 
 
-**1) Compile To IR**: If a C/C++ source file or project is uploaded then click on the "Compile To IR" button. When the program is successfully compiled then a success message with the name of IR file that is created will be displayed. If IR file is uploaded then this step will be skipped. The figure below is a screenshot of a successful completion of "Compile To IR".
+**1) Compile To IR**: If a C/C++ source file or project is uploaded then click on the "Compile To IR" button. When the program is successfully compiled, a success message with the name of IR file that is created will be displayed. If IR file is uploaded then this step will be skipped. The figure below is a screenshot of a successful completion of "Compile To IR".
 
 [[gui-images/02_compile.png]]
 
@@ -18,7 +18,7 @@ For Hardware Faults Injection, select "Hardware Injection", then select the Inst
 
 [[gui-images/03_instrument-hardware.png]]
 
-For Software Failures Injection, select "Software Injection", then select one or more failures type and trace options before clicking the "Instrument" button in the dialog box. Available software failures are scanned using [Software Failure Auto Scan](https://github.com/DependableSystemsLab/LLFI/wiki/Failure-Auto-Scan-and-Batch-Mode-Scripts#2-software-failure-auto-scan). If more than one software failures are selected, the [Batch Mode Script](https://github.com/DependableSystemsLab/LLFI/wiki/Failure-Auto-Scan-and-Batch-Mode-Scripts#batch-mode-scripts) will be used instead. The figure below is an example of the Software Failures Instrument interface.
+For Software Failures Injection, select "Software Injection", then select one or more failures types and trace options before clicking the "Instrument" button in the dialog box. Available software failures are scanned using [Software Failure Auto Scan](https://github.com/DependableSystemsLab/LLFI/wiki/Failure-Auto-Scan-and-Batch-Mode-Scripts#2-software-failure-auto-scan). If more than one software failures are selected, [Batch Mode Script](https://github.com/DependableSystemsLab/LLFI/wiki/Failure-Auto-Scan-and-Batch-Mode-Scripts#batch-mode-scripts) will be used instead. The figure below is an example of the Software Failures Instrument interface.
 
 [[gui-images/04_instrument-software.png]]
 
@@ -34,24 +34,24 @@ For Hardware Faults Injection, the user should provide Number of Runs and Fault 
 
 [[gui-images/07_runtime-hardware.png]]
 
-For Software Failures Injection, the user should provide Number of Runs (mandatory), while other inputs are optional. Notice that if more than one Software Failures are selected in the "Instrument" step, [Batch Mode Script](https://github.com/DependableSystemsLab/LLFI/wiki/Failure-Auto-Scan-and-Batch-Mode-Scripts#batch-mode-scripts) will be used instead. LLFI does not currently support multiple software injection in a single run, so each software failures are run seperately. Each "Number of Runs" then runs each Software Failure once. The figure below is a screenshot of a **Single** Software Runtime Options interface.
+For Software Failures Injection, the user should provide Number of Runs (mandatory), while other inputs are optional. If more than one Software Failures are selected in the "Instrument" step, [Batch Mode Script](https://github.com/DependableSystemsLab/LLFI/wiki/Failure-Auto-Scan-and-Batch-Mode-Scripts#batch-mode-scripts) will be used instead. LLFI does not currently support multiple software injection in a single run, so each software failures are run separately. Each Software Failure are then run "Number of Runs" times. The figure below is a screenshot of the **Single** Software Runtime Options interface.
 
 [[gui-images/08_runtime-software.png]]
 
-**5) Fault Injection**:Click on the "Inject Fault" button to perform fault injection. When fault injection is completed click on the "Fault Injection Status" and "Fault Summary" tabs to view the result of the fault injections. For Software Failure Injection, if you have selected multiple software failures, you can also filter the results ("Fault Injection Status" and "Fault Summary") by the type of failure by the dropdown menu in the bottom right corner.
+**5) Fault Injection**: Click on the "Inject Fault" button to perform fault injection. When fault injection is completed click on the "Fault Injection Status" and "Fault Summary" tabs to view the result of the fault injections. For Software Failure Injection, if you have selected multiple software failures, you can also filter the results ("Fault Injection Status" and "Fault Summary") by the type of failure by the dropdown menu in the bottom right corner.
 
 The figure below is a screenshot of a completion of a Hardware "Inject Fault", you can also see the "Fault Injection Status" table in the figure.
 
 [[gui-images/09_injectfault-hardware.png]]
 
-**6) Trace Graph**:Click on the "Trace Graph" button to trace the fault propagation. After fault injection is completed, click on the "Fault Injection Status" tabs to select the runs to you want to trace. After selecting the runs you want to trace and clicking on the "Trace Graph" button, a trace graph window will pop up. The trace graph contains the flow of the LLVM IR instructions, and the mapping information of LLVM IR instructions to the C source code (if applicable). The tracegraph can be viewed using your system's default PDF viewer or the zgr viewer, if you installed it. The figure below is a screenshot of a sample trace graph.
+**6) Trace Graph**: Select one or more traces from the "Fault Injection Status" tabs. Click on the "Trace Graph" button and a trace graph window will pop up. The trace graph contains the flow of the LLVM IR instructions, and the mapping information of LLVM IR instructions to the C source code (if applicable). The tracegraph can be viewed using zgrviewer or your system's default PDF viewer. The figure below is a screenshot of a sample trace graph.
 
 [[gui-images/10_traceexample.png]]
 
 You can also view a textual summary of differences between the golden run and the fault injected run(s) by clicking the checkbox "Show Graph Output Text". This will open up the text file containing the differences in the default text viewer. This feature is especially useful for large programs where the graph may take a long time to render. 
 
 ###SDC Option:
-By default the SDC's are reported by making a diff between the std_outputfile and the golden_output. The user can customize the way SDC are generated by writing a script and provide the path of the script to the environment variable "COMPARE".
+By default the SDC's are reported by making a diff between the `std_outputfile` and the `golden_output`. The user can customize the way SDC are generated by writing a script and provide the path of the script to the environment variable `COMPARE`.
 
 ### Building From GUI Source Code:
-The user can update and create a new jar file by executing the ant file "build.xml" in Gui_SourceCode ($ ant jar). The LLFI ./setup also automatically updates the jar file. Also make sure that the Gui input files such as instruction_list.txt, register_list.txt, fault_type.txt, customInstruction_list.txt, customSoftwareFault_list.txt, and customRegister_list.txt are copied over to LLFI_BUILD_ROOT/gui/config - this is also done by ./setup automatically. The path of the JavaFx jar file should also be correctly mentioned in the build.xml.
+The user can update and create a new jar file by executing the ant file `build.xml` in Gui_SourceCode (`$ ant jar`). The LLFI `./setup` also automatically updates the jar file. Also make sure that the Gui input files such as `instruction_list.txt`, `register_list.txt`, `fault_type.txt`, `customInstruction_list.txt`, `customSoftwareFault_list.txt`, and `customRegister_list.txt` (located under `<LLFI_SRC_ROOT>/gui/config`) are copied over to `<LLFI_BUILD_ROOT>/gui/config` - this is also done by `./setup` automatically. The path of the JavaFx jar file should also be correctly mentioned in the `build.xml`.
