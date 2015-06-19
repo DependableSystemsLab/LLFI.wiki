@@ -149,7 +149,7 @@ An example of instSelMethod block with _insttype_ instruction selector applied:
             - ret
 ```
 
-* **_funcname_**: to include/exclude certain list of functions as fault injection targets. Lists are specified as described in _input_masterlist.yaml_.
+* **_funcname_**: to include/exclude certain list of functions as fault injection targets. Lists are specified as described in _input_masterlist.yaml_. Notice that **_funcname_** is currently not supported in the GUI.
 An example of instSelMethod block with _funcname_ instruction selector applied:
 ```
     instSelMethod:
@@ -172,7 +172,7 @@ LLFI also enables the user to specify a custom instruction selector to meet a sp
 
 Custom instruction selectors are specified with option: **_customInstSelector_**, options passed to that selector are grouped in option: **__option__** under the name of **_customInstSelector_**. 
 
-* **_llfiindex_**: Here is an example with **_llfiindex_** instruction selector, with options **_injecttoindex_** to specify the static instructions with index=2293 and index=568 to the potential injection set.
+* **_llfiindex_**: Here is an example with **_llfiindex_** instruction selector, with options **_injecttoindex_** to specify the static instructions with index=2293 and index=568 to the potential injection set. Notice that **_llfiindex_** is currently not supported in the GUI
 ```
     instSelMethod:
       - customInstselector:
