@@ -26,6 +26,8 @@ python3 <LLFI_DST_ROOT>/test_suite/SCRIPTS/inject_prog.py 1 insttype
 ```
 This command start an fault injection test on test case **insttype**, under the following directory: `<LLFI_DST_ROOT>/test_suite/HardwareFaults/insttype/`, with **one thread**. This command will initiate LLFI command: **instrument**, **profile** and **injectfault** to inject faults into the program which has been copied to the directory of *insttype*, with an **input.yaml** comes along with *insttype*.
 
+**You may encounter errors in the fault injection executable during this stage. These failures are due to the injection itself. Whether the injection is done correctly or not is determined in the next stage.**
+
 4) Check whether the injection is done correctly:
 ```
 python3 <LLFI_DST_ROOT>/test_suite/SCRIPTS/check_injection.py insttype
