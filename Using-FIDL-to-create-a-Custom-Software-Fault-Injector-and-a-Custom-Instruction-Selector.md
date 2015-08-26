@@ -6,20 +6,25 @@ This tool is located under `<LLFI_SRC_ROOT>/tools/FIDL/` directory as `FIDL-Algo
 
 ```
 FIDL-Algorithm.py takes a FIDL (Fault Injection Description Language) yaml and generates
-an instruction/register selector, and a fault injection runtime.
+an instruction/register selector C++ code, and a fault injection run-time C++ code.
 
 Usage: FIDL-Algorithm.py [OPTIONS]
 
 List of options:
--a <fidl yaml>: add a FI runtime and selector from a fidl yaml
--r <name>      : removes the specified injector by '<FMode>(<FClass>)'
+-a <FIDL yaml> : add a FI run-time and selector from a FIDL yaml
+-r <name/type> : removes the specified injector by '<FMode>(<FClass>)'
                  or remove all 'custom' or 'default' injector
--l <name>      : lists all active injectors/selectors by 'custom' or 'default'
+-l <type>      : lists all active injectors/selectors by 'custom' or 'default'
 -h             : shows help
 
-Everytime the content of a fidl yaml is changed, this script should be executed to create new passes/selectors
-and injectors. It is assumed that the script is executed in the `<LLFI_SRC_ROOT>/tools/FIDL/` directory.
-Class and Mode pair should be unique, otherwise the previous Class and Mode is overwritten.
+Every time the content of a FIDL yaml is changed, this script should be executed
+(-a <FIDL yaml>) to reflect the change(s) in the generated C++ code.
+
+Failure Class and Failure Mode pair should be unique, otherwise the previous 
+Failure Class and Failure Mode pair is overwritten.
+
+It is assumed that the script is located in the '<LLFI_SRC_ROOT>/tools/FIDL/' 
+directory.
 ```
 
 To use the tool, create a FIDL yaml file (described in the section below) and execute `FIDL-Algorithm.py -a <fidl file>.yaml`. Rebuild LLFI to use your new Software Failure(s). The new failure mode should automatically appear in the GUI if it is applicable to the software being injected. For injection using the command line, simply include the fault in the _input.yaml_ as you would any other software faults.
