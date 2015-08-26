@@ -213,6 +213,8 @@ virtual void injectFault(long llfi_index, unsigned size, unsigned fi_bit, char *
 ```
 which will perform the fault injection at a randomly selected instruction.
 
+FIDL yaml can be provided to the script file by file or multiple FIDL yaml can be provided in a single file by storing each configuration as an item in a list.
+
 For sample or FIDL yaml files, visit `<LLFI_SRC_ROOT>/tools/FIDL/config/default_failures.yaml` or under the `<LLFI_SRC_ROOT>/tools/FIDL/sample_scripts` directory.
 
 For further details regarding what each action does, refer to the file `<LLFI_SRC_ROOT>/runtime_lib/_SoftwareFaultInjectors.cpp`.
