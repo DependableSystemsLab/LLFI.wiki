@@ -115,13 +115,13 @@ New_Failure_Mode:
 Under `New_Failure_Mode:` you can specify the following options: 
 
 `Trigger:` (required)
-Under Trigger, you can use `call: [<selected instructions>]` (as a list) to select these instructions for fault injection, `call*: [<selected instructions>]` (as a list) to select all instructions containing the keyword in `call*`, or `call: all` to select all instructions, or use `return`, to target all return and return values.
+Under Trigger, you can use `call: [<selected instructions>]` (as a list) to select these instructions for fault injection, `call*: [<selected instructions>]` (as a list) to select all instructions containing the keyword in `call*`, or `call: all` to select all instructions, or use `return`, to target all return and return values. If selecting all instructions, only 1 `src` register or `dst` register can be specified.
 
 `Trigger*:` (not required)
 To narrow down the range of targeted instructions, you can specify LLFI indices here (as a list) and the LLFI system will only select these instructions for injection. For example, adding `Trigger*: [3, 4, 7, 9]` will only target the instruction at these indices *if* they are applicable under the current injection model.
 
 `Target: `
-If `return` is selected in `Trigger:`, this does not need to be specified. Otherwise you can specify `dst` or `src`. If specifying `src`, selected from 1 or more register for each instruction, like so:
+If `return` is selected in `Trigger:`, this does not need to be specified. Otherwise you can specify `dst` or `src`. You cannot simultaneously inject both a `src` and a `dst` register. If specifying `src`, selected from 1 or more register(s) for each instruction (as a list), like so:
 ```
 - Failure_Class: API
   Failure_Mode: WrongAPI
