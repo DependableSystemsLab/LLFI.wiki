@@ -112,7 +112,7 @@ New_Failure_Mode:
 
 `Failure_Class:` and `Failure_Mode:` will be the name (`<F_Mode>(<F_Class>`) of the fault model.
 
-Under 'New_Failure_Mode:` you can specify the following options: 
+Under `New_Failure_Mode:` you can specify the following options: 
 
 `Trigger:` (required)
 Under Trigger, you can use `call: [<selected instructions>]` (as a list) to select these instructions for fault injection, `call*: [<selected instructions>]` (as a list) to select all instructions containing the keyword in `call*`, or `call: all` to select all instructions, or use `return`, to target all return and return values.
