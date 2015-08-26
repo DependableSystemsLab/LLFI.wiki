@@ -5,8 +5,9 @@ FIDL (_Fault Injection Description Language_) is a systematic way of specifying 
 This tool is located under `<LLFI_SRC_ROOT>/tools/FIDL/` directory as `FIDL-Algorithm.py`.
 
 ```
-FIDL-Algorithm.py takes a FIDL (Fault Injection Description Language) yaml and generates
-an instruction/register selector C++ code, and a fault injection run-time C++ code.
+FIDL-Algorithm.py takes a FIDL (Fault Injection Description Language) yaml and 
+generates an instruction/register selector C++ code, and a fault injection 
+run-time C++ code.
 
 Usage: FIDL-Algorithm.py [OPTIONS]
 
