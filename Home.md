@@ -47,6 +47,10 @@ Describes how to create a customized fault injector. The fault injector is used 
     
 Describes how to change the execution cycles of certain instructions types. Note the 'change' here means changes in the statistics, rather than changes in the 'real' execution cycles.
 
+[[Using FIDL to create a Custom Software Fault Injector and an Instruction Selector]]
+
+Describes the FIDL tool and how it integrates with LLFI. The FIDL tool automatically generates a custom software fault injector and an instruction selector from a FIDL yaml file.
+
 [[How to Use the Test Suite of LLFI|Test-Suite-for-Regression-Test]]
 
 Describes how to use the test suite of LLFI. Regression test is required for developing LLFI whenever new changes are added to the repository.
