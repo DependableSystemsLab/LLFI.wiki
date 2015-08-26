@@ -24,7 +24,7 @@ Class and Mode pair should be unique, otherwise the previous Class and Mode is o
 
 To use the tool, create a FIDL yaml file (described in the section below) and execute `FIDL-Algorithm.py -a <fidl file>.yaml`. Rebuild LLFI to use your new Software Failure(s). The new failure mode should automatically appear in the GUI if it is applicable to the software being injected. For injection using the command line, simply include the fault in the _input.yaml_ as you would any other software faults.
 
-LLFI comes with 39 default software injectors:
+LLFI comes with 39 default software failures, with 38/39 failures written as a FIDL yaml:
 
 A) API Failure Class:
 ```
@@ -90,6 +90,8 @@ F) Timing Failure Class:
 ```
 
 These 39 faults are automatically built with the `setup` script, or build these yourself by executing `./FIDL-Algorithm.py -a default`.
+
+38 of the software failures are specified in `<LLFI_SRC_ROOT>/tools/FIDL/config/default_failures.yaml`. To modify these failures, modify the `default_failures.yaml` then rebuild LLFI.
 
 ## FIDL yaml parameters
 
