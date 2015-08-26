@@ -9,3 +9,5 @@
 5. There are some sample fault injectors in _< LLFI_SRC_ROOT >/runtime_lib/CommonFaultInjectors.cpp_. Play it first to get an idea.
 
 6. [GUI] To get the custom fault injector to show up in the LLFI GUI, add the name of the fault injector, exactly as registered, to the file `LLFI_SRC_ROOT/gui/config/fault_type.txt` (hardware injection only).
+
+[FIDL] Alternatively, use the [FIDL tool](https://github.com/DependableSystemsLab/LLFI/wiki/Using-FIDL-to-create-a-Custom-Software-Fault-Injector-and-an-Instruction-Selector) to generate a Software Fault Instruction Selector and a Custom Injector instead.
