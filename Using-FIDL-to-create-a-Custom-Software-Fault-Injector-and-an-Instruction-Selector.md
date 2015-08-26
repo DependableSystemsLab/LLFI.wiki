@@ -1,17 +1,17 @@
 ## Overview
 
-FIDL (Fault Injection Description Language) is a systematic way of specifying Software Fault model for the LLFI system. The FIDL Algorithm takes a FIDL model .yaml and automatically generate a [custom instruction selector](https://github.com/DependableSystemsLab/LLFI/wiki/How-to-Create-a-Custom-Instruction-or-Register-Selector) and a [custom fault injector](https://github.com/DependableSystemsLab/LLFI/wiki/How-to-Create-a-Custom-Fault-Injector).
+FIDL (_Fault Injection Description Language_) is a systematic way of specifying a Software Fault Model for the LLFI system. The FIDL Algorithm takes a FIDL yaml and automatically generate a [custom instruction selector](https://github.com/DependableSystemsLab/LLFI/wiki/How-to-Create-a-Custom-Instruction-or-Register-Selector) and a [custom fault injector](https://github.com/DependableSystemsLab/LLFI/wiki/How-to-Create-a-Custom-Fault-Injector).
 
-This tool is located under `<LLFI_SRC_ROOT>/tools/FIDL/` directory.
+This tool is located under `<LLFI_SRC_ROOT>/tools/FIDL/` directory as `FIDL-Algorithm.py`.
 
 ```
-%(prog)s takes a FIDL (Fault Injection Descriptor Language) yaml and generates
+FIDL-Algorithm.py takes a FIDL (Fault Injection Descriptor Language) yaml and generates
 an instruction/register selector, and a fault injection runtime.
 
-Usage: %(prog)s [OPTIONS]
+Usage: FIDL-Algorithm.py [OPTIONS]
 
 List of options:
--a <fidl .yaml>: add a FI runtime and selector from the fidl .yaml
+-a <fidl yaml>: add a FI runtime and selector from a fidl yaml
 -r <name>      : removes the specified injector by '<FMode>(<FClass>)'
                  or remove all 'custom' or 'default' injector
 -l <name>      : lists all active injectors/selectors by 'custom' or 'default'
@@ -19,12 +19,12 @@ List of options:
 
 Everytime the content of a fidl yaml is changed, this script should be executed to create new passes/selectors
 and injectors. It is assumed that the script is executed in the `<LLFI_SRC_ROOT>/tools/FIDL/` directory.
-Class and Mode pair must be unique, or else the previous Class and Mode is overwritten.
+Class and Mode pair should be unique, otherwise the previous Class and Mode is overwritten.
 ```
 
-To use the tool, please find below how to write a FIDL file and execute the FIDL Algorithm, then rebuild LLFI using your favorite method to include your new Software Failure(s).
+To use the tool, create a FIDL yaml file (described in the section below) and execute `FIDL-Algorithm.py -a <fidl file>.yaml`. Rebuild LLFI to use your new Software Failure(s). The new failure mode should automatically appear in the GUI if it is applicable to the software being injected. For injection using the command line, simply include the fault in the _input.yaml_ as you would any other software faults.
 
-LLFI comes default with 39 software injectors:
+LLFI comes with 39 default software injectors:
 
 A) API Failure Class:
 ```
@@ -86,14 +86,14 @@ E) Message Passing Failure Class:
 F) Timing Failure Class:
 ```
  1. RaceCondition(Timing)
- 2. HighFrequentEvent(Timing) (not specified as a FIDL .yaml)
+ 2. HighFrequentEvent(Timing) (not specified as a FIDL yaml)
 ```
 
-These 39 fault are automatically built with the setup script, or build these yourself using `./FIDL-Algorithm.py -a default`.
+These 39 faults are automatically built with the `setup` script, or build these yourself by executing `./FIDL-Algorithm.py -a default`.
 
-## FIDL .yaml parameters
+## FIDL yaml parameters
 
-A FIDL .yaml contains the following fields:
+This is an example of a FIDL yaml:
 ```
 Failure_Class: Class3
 Failure_Mode: FMode3
@@ -109,18 +109,19 @@ New_Failure_Mode:
         Perturb: InappropriateCloseInjector
         option: False
 ```
-Failure_Class and Failure_Mode will be the name of the fault injector. 
 
-Trigger: (required)
-Under Trigger, you can use call: [<selected instructions>] to select these instructions for fault injection, or use return, to target all return values
+`Failure_Class:` and `Failure_Mode:` will be the name (`<F_Mode>(<F_Class>`) of the fault model.
 
-Trigger*: (not required)
-To narrow down target instruction, you can specify llfi indices here (as a list) and the LLFI system will only select these instructions for injection
+Under 'New_Failure_Mode:` you can specify the following options: 
 
-Target: 
-If return is selected in trigger, this does not need to be specified. Otherwise you can specify dst, or src
+`Trigger:` (required)
+Under Trigger, you can use `call: [<selected instructions>]` (as a list) to select these instructions for fault injection, `call*: [<selected instructions>]` (as a list) to select all instructions containing the keyword in `call*`, or `call: all` to select all instructions, or use `return`, to target all return and return values.
 
-If specifying src, selected from 1 or more register for each instruction, like so:
+`Trigger*:` (not required)
+To narrow down the range of targeted instructions, you can specify LLFI indices here (as a list) and the LLFI system will only select these instructions for injection. For example, adding `Trigger*: [3, 4, 7, 9]` will only target the instruction at these indices *if* they are applicable under the current injection model.
+
+`Target: `
+If `return` is selected in `Trigger:`, this does not need to be specified. Otherwise you can specify `dst` or `src`. If specifying `src`, selected from 1 or more register for each instruction, like so:
 ```
 - Failure_Class: API
   Failure_Mode: WrongAPI
@@ -137,18 +138,53 @@ If specifying src, selected from 1 or more register for each instruction, like s
     Action:
       Corrupt
 ```
-Action: (required)
-The following basic can be specified for Action
-Corrupt - Uses BitCorrupt to change bits in the register
-Freeze - while(true) is injected
-Delay - Delays computation in the injected fault by 3s
 
-More complicated actions can be specified under Perturb
-Perturb: 
-<All the things possible>
-For certain instruction, additional details need to be provided such as
+`Action:` (required)
+The following basic injection can be specified under `Action:`
 
-If these do not meet your need, you can also specify a custom injector, like so:
+1. `Corrupt` - Uses the BitCorruptionInjectorto to flip a random bit in the register
+2. `Freeze` - A `while (true);` is injected.
+3. `Delay` - Delays computation in the injected instruction by 3s.
+
+More complicated actions can be specified under Perturb:
+```
+MemoryLeakInjector - allocates a block which is not freed afterward
+WrongFormatInjector - changes the format of fread or fwrite
+PthreadDeadLockInjector - injects a deadlock via a mutex
+PthreadThreadKillerInjector - cancels a thread
+PthreadRaceConditionInjector - unlock a mutex
+StalePointerInjector - frees a block of memory
+ChangeValueInjector
+InappropriateCloseInjector
+MemoryExhaustionInjector
+```
+
+For `ChangeValueInjector` you also need to specify a boolean `option:` and an integer `value:`, like so: 
+```
+Action:
+  Perturb: ChangeValueInjector
+  option: False
+  value: -45
+```
+`True` indicates that the value will be replaced by `value:`, while `False` indicates that the value will increased by `value:`.
+
+For `MemoryExhaustionInjector`, you just need to specify a boolean `option:`, like so: 
+```
+Action:
+  Perturb: MemoryExhaustionInjector
+  option: False
+```
+`True` indicates that no memory should be allocated, while `False` indicates that some memory should be allocated for `malloc` or `calloc`.
+
+For `InappropriateCloseInjector` you also need to specify a boolean `option:`, like so: 
+```
+Action:
+  Perturb: InappropriateCloseInjector
+  option: False
+```
+`True` indicates the `FILE` should be close, while `False` indicates that a fake `FILE` will remain open.
+
+If the above injectors do not meet your need, you can also specify a custom injector, like so:
 ```
 Failure_Class: Class2
 Failure_Mode: FMode2
@@ -169,10 +205,12 @@ Custom_Injector: |
     *Target = *Target + 1000;
 ```
 
-The code provided under the `Custom_Injector` field will be inserted into this function:
+The code provided under the `Custom_Injector` field will be inserted into this function
 ```
 virtual void injectFault(long llfi_index, unsigned size, unsigned fi_bit, char *buf);
 ```
-Which will perform the fault injection
+which will perform the fault injection at a selected instruction.
 
-For sample or FIDL .yaml files, visit `<LLFI_SRC_ROOT>/tools/FIDL/config/default_failures.yaml` or under the `<LLFI_SRC_ROOT>/tools/FIDL/sample_scripts` directory.
+For sample or FIDL yaml files, visit `<LLFI_SRC_ROOT>/tools/FIDL/config/default_failures.yaml` or under the `<LLFI_SRC_ROOT>/tools/FIDL/sample_scripts` directory.
+
+For further details regarding what each action does, refer to the file `<LLFI_SRC_ROOT>/runtime_lib/_SoftwareFaultInjectors.cpp`.
