@@ -140,13 +140,13 @@ If `return` is selected in `Trigger:`, this does not need to be specified. Other
 ```
 
 `Action:` (required)
-The following basic injection can be specified under `Action:`
+The following basic injection can be specified:
 
 1. `Corrupt` - Uses the BitCorruptionInjectorto to flip a random bit in the register
 2. `Freeze` - A `while (true);` is injected.
 3. `Delay` - Delays computation in the injected instruction by 3s.
 
-More complicated actions can be specified under Perturb:
+More complicated injections can be specified under `Action: Perturb:`:
 ```
 MemoryLeakInjector - allocates a block which is not freed afterward
 WrongFormatInjector - changes the format of fread or fwrite
@@ -209,7 +209,7 @@ The code provided under the `Custom_Injector` field will be inserted into this f
 ```
 virtual void injectFault(long llfi_index, unsigned size, unsigned fi_bit, char *buf);
 ```
-which will perform the fault injection at a selected instruction.
+which will perform the fault injection at a randomly selected instruction.
 
 For sample or FIDL yaml files, visit `<LLFI_SRC_ROOT>/tools/FIDL/config/default_failures.yaml` or under the `<LLFI_SRC_ROOT>/tools/FIDL/sample_scripts` directory.
 
