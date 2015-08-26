@@ -62,6 +62,8 @@ There is a sample instruction selector in _SampleFIInstselector.cpp_, and a LLFI
 
 [GUI] To get the custom instruction selector to show up in the LLFI GUI, add the name of the selector, exactly as registered, to the file LLFI_SRC_ROOT/gui/config/customInstruction_list.txt (for Hardware Fault) or LLFI_SRC_ROOT/gui/config/customSoftwareFault_list.txt (for Software Fault).
 
+[FIDL] Alternatively, use the [FIDL tool](https://github.com/DependableSystemsLab/LLFI/wiki/Using-FIDL-to-create-a-Custom-Software-Fault-Injector-and-an-Instruction-Selector) to generate a Software Fault Instruction Selector instead.
+
 ## How to create a custom register selector
 
 1. Under _< LLFI_SRC_ROOT >/llvm_passes/_, create a class that is the child of `class HardwareFIRegSelector` or `class SoftwareFIRegSelector`. You have to implement the `bool isRegofInstFITarget(Value *reg, Instruction *inst)` in your class. The method returns `true` if the input `reg` of `inst` is the intended fault injection targets.
