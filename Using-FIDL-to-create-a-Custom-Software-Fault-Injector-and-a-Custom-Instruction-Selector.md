@@ -1,6 +1,6 @@
 ## Overview
 
-FIDL (_Fault Injection Description Language_) is a systematic way of specifying a Software Fault Model for the LLFI system. The FIDL Algorithm takes a FIDL yaml and automatically generate a [custom instruction selector](https://github.com/DependableSystemsLab/LLFI/wiki/How-to-Create-a-Custom-Instruction-or-Register-Selector) and a [custom fault injector](https://github.com/DependableSystemsLab/LLFI/wiki/How-to-Create-a-Custom-Fault-Injector).
+FIDL (_Fault Injection Description Language_) is a systematic way of specifying a Software Fault Model for the LLFI system. The FIDL Algorithm takes a FIDL yaml and automatically generates a [custom instruction selector](https://github.com/DependableSystemsLab/LLFI/wiki/How-to-Create-a-Custom-Instruction-or-Register-Selector) and a [custom fault injector](https://github.com/DependableSystemsLab/LLFI/wiki/How-to-Create-a-Custom-Fault-Injector).
 
 This tool is located under `<LLFI_SRC_ROOT>/tools/FIDL/` directory as `FIDL-Algorithm.py`.
 
@@ -23,12 +23,11 @@ Every time the content of a FIDL yaml is changed, this script should be executed
 
 Failure Class and Failure Mode pair should be unique, otherwise the previous 
 Failure Class and Failure Mode pair is overwritten.
-
-It is assumed that the script is located in the '<LLFI_SRC_ROOT>/tools/FIDL/' 
-directory.
 ```
 
-To use the tool, create a FIDL yaml file (described in the section below) and execute `FIDL-Algorithm.py -a <fidl file>.yaml`. Rebuild LLFI to use your new Software Failure(s). The new failure mode should automatically appear in the GUI if it is applicable to the software being injected. For injection using the command line, simply include the fault in the _input.yaml_ as you would any other software faults.
+FIDL yaml can be provided to the tool file by file, or multiple FIDL yaml can be provided as a single file by storing each configuration as items in a list.
+
+To use the tool, create a FIDL yaml file (described in the section below) and execute `FIDL-Algorithm.py -a <fidl file>.yaml` and rebuild LLFI. For injection using the GUI, the new fault should automatically appear if it is applicable. For injection using the command line, simply include the fault in the _input.yaml_ as you would any other software faults.
 
 LLFI comes with 39 default software failures, with 38/39 failures written as a FIDL yaml:
 
@@ -95,9 +94,7 @@ F) Timing Failure Class:
  2. HighFrequentEvent(Timing) (not specified as a FIDL yaml)
 ```
 
-These 39 faults are automatically built with the `setup` script, or build these yourself by executing `./FIDL-Algorithm.py -a default`.
-
-38 of the software failures are specified in `<LLFI_SRC_ROOT>/tools/FIDL/config/default_failures.yaml`. To modify these failures, modify the `default_failures.yaml` then rebuild LLFI.
+These failures are automatically built with the `setup` script. You can also build these yourself by executing `./FIDL-Algorithm.py -a default`. 38 of the failures are specified in the file `<LLFI_SRC_ROOT>/tools/FIDL/config/default_failures.yaml`. To modify the behaviour of these failures, modify this file and rebuild LLFI.
 
 ## FIDL yaml parameters
 
@@ -118,18 +115,21 @@ New_Failure_Mode:
         option: False
 ```
 
-`Failure_Class:` and `Failure_Mode:` will be the name (`<F_Mode>(<F_Class>`) of the fault model.
+`Failure_Class:` and `Failure_Mode:` will be the name (`<F_Mode>(<F_Class>`) of the fault model. (required)
 
 Under `New_Failure_Mode:` you can specify the following options: 
 
-`Trigger:` (required)
-Under Trigger, you can use `call: [<selected instructions>]` (as a list) to select these instructions for fault injection, `call*: [<selected instructions>]` (as a list) to select all instructions containing the keyword in `call*`, or `call: all` to select all instructions, or use `return`, to target all return and return values. If selecting all instructions, only 1 `src` register or `dst` register can be specified.
+### `Trigger:` (required)
 
-`Trigger*:` (not required)
-To narrow down the range of targeted instructions, you can specify LLFI indices here (as a list) and the LLFI system will only select these instructions for injection. For example, adding `Trigger*: [3, 4, 7, 9]` will only target the instruction at these indices *if* they are applicable under the current injection model.
+Under `Trigger`, you can specify `call: [<selected instructions>]` (as a list) to select these instructions for fault injection, `call*: [<keywords>]` (as a list) to select all instructions containing these keywords, `call: all` to select all instructions, or use `return` to target all return and return values. If selecting all instructions, only 1 `src` register or `dst` register can be specified.
 
-`Target: `
-If `return` is selected in `Trigger:`, this does not need to be specified. Otherwise you can specify `dst` or `src`. You cannot simultaneously inject both a `src` and a `dst` register. If specifying `src`, selected from 1 or more register(s) for each instruction (as a list), like so:
+### `Trigger*:` (not required)
+
+To narrow down the range of targeted instructions, you can specify LLFI indices here (as a list) and the LLFI system will only target these instructions for injection. For example, adding `Trigger*: [3, 4, 7, 9]` will restrict the LLFI indices which can be injected to 3, 4, 7, and 9.
+
+### `Target:` (required)
+
+If `return` is selected in `Trigger:`, **this does not need to be specified** (the return value is automatically selected), otherwise, you can specify `dst` or `src`. You cannot simultaneously inject both a `src` and a `dst` register. If specifying `src`, selected from 1 or more register(s) for each instruction (as a list), like so:
 ```
 - Failure_Class: API
   Failure_Mode: WrongAPI
@@ -147,10 +147,11 @@ If `return` is selected in `Trigger:`, this does not need to be specified. Other
       Corrupt
 ```
 
-`Action:` (required)
+### `Action:` (required)
+
 The following basic injection can be specified:
 
-1. `Corrupt` - Uses the BitCorruptionInjectorto to flip a random bit in the register
+1. `Corrupt` - Uses the BitCorruptionInjector to to flip a random bit in the selected register
 2. `Freeze` - A `while (true);` is injected.
 3. `Delay` - Delays computation in the injected instruction by 3s.
 
@@ -160,14 +161,14 @@ MemoryLeakInjector - allocates a block which is not freed afterward
 WrongFormatInjector - changes the format of fread or fwrite
 PthreadDeadLockInjector - injects a deadlock via a mutex
 PthreadThreadKillerInjector - cancels a thread
-PthreadRaceConditionInjector - unlock a mutex
-StalePointerInjector - frees a block of memory
+PthreadRaceConditionInjector - unlocks a mutex
+StalePointerInjector - frees memory 
 ChangeValueInjector
 InappropriateCloseInjector
 MemoryExhaustionInjector
 ```
 
-For `ChangeValueInjector` you also need to specify a boolean `option:` and an integer `value:`, like so: 
+For `ChangeValueInjector` you need to specify a boolean `option:` and an integer `value:`, like so: 
 ```
 Action:
   Perturb: ChangeValueInjector
@@ -192,7 +193,9 @@ Action:
 ```
 `True` indicates the `FILE` should be close, while `False` indicates that a fake `FILE` will remain open.
 
-If the above injectors do not meet your need, you can also specify a custom injector, like so:
+For further details regarding what each action does, refer to the file `<LLFI_SRC_ROOT>/runtime_lib/_SoftwareFaultInjectors.cpp`.
+
+If the above injectors do not meet your need, you can also specify a `Custom_Injector:`, like so:
 ```
 Failure_Class: Class2
 Failure_Mode: FMode2
@@ -213,14 +216,10 @@ Custom_Injector: |
     *Target = *Target + 1000;
 ```
 
-The code provided under the `Custom_Injector` field will be inserted into this function
+The code provided under the `Custom_Injector:` field will be inserted into this function
 ```
 virtual void injectFault(long llfi_index, unsigned size, unsigned fi_bit, char *buf);
 ```
 which will perform the fault injection at a randomly selected instruction.
 
-FIDL yaml can be provided to the script file by file or multiple FIDL yaml can be provided in a single file by storing each configuration as an item in a list.
-
-For sample or FIDL yaml files, visit `<LLFI_SRC_ROOT>/tools/FIDL/config/default_failures.yaml` or under the `<LLFI_SRC_ROOT>/tools/FIDL/sample_scripts` directory.
-
-For further details regarding what each action does, refer to the file `<LLFI_SRC_ROOT>/runtime_lib/_SoftwareFaultInjectors.cpp`.
+For some more examples of FIDL yaml files, visit `<LLFI_SRC_ROOT>/tools/FIDL/config/default_failures.yaml` or the `<LLFI_SRC_ROOT>/tools/FIDL/sample_scripts` directory.
