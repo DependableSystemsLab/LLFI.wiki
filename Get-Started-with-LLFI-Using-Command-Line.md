@@ -29,7 +29,7 @@ Under the same directory of _factorial.ll_ (the parent directory of _llfi/_), **
 
  **llfi.stat.graph.dot** will be generated if _tracingPropagation_ is set to True in the _input.yaml_. It is used in tracing analysis of the fault propagation.
  
-**Option _--readable_** means the generated IR code will be in readable format, namly _.ll_ files. The input IR code can be either in readable _(.ll)_ or non-readable format _(.bc)_.
+**Option _--readable_** means the generated IR code will be in readable format, namely _.ll_ files. The input IR code can be either in readable _(.ll)_ or non-readable format _(.bc)_.
 **Option _-l< shared_library >_** specifies the shared libraries required for the program _(sample.ll)_ to link/run. It follows the same usage manner of common compilers. **_-L_ option** is also provided to specify the search directories of shared libraries.
 
 ###**2) profile**:
