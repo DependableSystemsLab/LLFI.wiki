@@ -29,56 +29,39 @@ FIDL yaml can be provided to the tool file by file, or multiple FIDL yaml can be
 
 To use the tool, create a FIDL yaml file (described in the section below) and execute `FIDL-Algorithm.py -a <fidl file>.yaml` and rebuild LLFI. For injection using the GUI, the new fault should automatically appear if it is applicable. For injection using the command line, simply include the fault in the _input.yaml_ as you would any other software faults.
 
-LLFI comes with 39 default software failures, with 38/39 failures written as a FIDL yaml:
+LLFI comes with 39 default software failures, with 36/37 failures written as a FIDL yaml:
 
 A) API Failure Class:
-```
- 1. NoOpen(API)
- 2. NoClose(API)
- 3. IncorrectOutput(API)
- 4. NoOutput(API)
- 5. WrongMode(API)
- 6. WrongAPI(API)
- 7. BufferOverflow(API)
- 8. BufferUnderflow(API)
- 9. InappropriateClose(API)
-```
 
-B) Resource Failure Class:
-```
- 1. MemoryExhaustion(Res)
- 2. DeadLock(Res)
- 3. InvalidPointer(Res)
- 4. LowMemory(Res)
- 5. CPUHog(Res)
- 6. MemoryLeak(Res)
- 7. ThreadKiller(Res)
- 8. StalePointer(Res)
- 9. UnderAccumulator(Res)
-```
+1. BufferOverflow(API) - causes a buffer overflow in the fread or fwrite function (`size_t count` is incremented by 45).
+2. BufferUnderflow(API)- causes a buffer underflow in the fread or fwrite function (`size_t count` is decremented by 40).
+3. InappropriateClose(API) - fclose is called right after a call to fopen.
+4. IncorrectOutput(API) - corrupts a randomly selected return value.
+5. NoClose(API) - the file remains open after a call to fclose (a fake file is opened and closed instead).
+6. NoOpen(API) - corrupts `const char * filename` of fopen.
+7. NoOutput(API) - `while (1);` is injected before a return instruction.
+8. WrongAPI(API) - corrupts `FILE * stream` of fread, fwrite, fgetc, or fopen.
+9. WrongMode(API) - corrupts `const char * mode` of fopen (leading to the file being opened in the wrong mode).
+
+B) Data Failure Class:
+
+1. BufferOverflowMalloc(Data) - under allocates malloc or calloc by 40 bytes (`size_t`).
+2. BufferOverflowMemmove(Data) - increases the number of bytes to move (`size_t num`) in memcpy or memmove by 45.
+3. DataCorruption(Data) - corrupts a randomly selected call's source register 0 (similar to hardware fault injection).
+4. WrongDestination(Data) - corrupts `void * destination` of memcpy, memmove, or memcmp.
+5. WrongPointer(Data) - corrupts `void * ptr` (pointer to be read/written) of fread, or fwrite.
+6. WrongSource(Data) - corrupts `void * source` of memcpy, memmove, or memcmp.
 
 C) Input/Output Failure Class:
-```
- 1. WrongSavedAddress(I/O)
- 2. WrongRetrievedAddress(I/O)
- 3. WrongSavedFormat(I/O)
- 4. WrongRetrievedFormat(I/O)
-```
 
-D) Data Failure Class:
-```
- 1. BufferOverflowMalloc(Data)
- 2. BufferOverflowMemmove(Data)
- 3. WrongPointer(Data)
- 4. WrongDestination(Data)
- 5. WrongSource(Data)
- 6. NoOutput(Data)
- 7. IncorrectOutput(Data)
- 8. DataCorruption(Data)
-```
+1. WrongRetrievedAddress(I/O) - corrupts `FILE * stream` of fread, or `const void * ptr` of fwrite.
+2. WrongRetrievedFormat(I/O) - changes `size_t size` in fread (changing the size of each element to be read).
+3. WrongSavedAddress(I/O) - corrupts `void * ptr` of fread, or `FILE * stream` of fwrite.
+4. WrongSavedFormat(I/O) - changes `size_t size` in fwrite (changing the size of each element to be written).
 
-E) Message Passing Failure Class:
-```
+D) Message Passing Failure Class:
+
+1. Deadlock(MPI) - 
  1. NoMessage(MPI)
  2. InvalidMessage(MPI)
  3. NoAck(MPI)
@@ -86,15 +69,25 @@ E) Message Passing Failure Class:
  5. InvalidSender(MPI)
  6. PacketStorm(MPI)
  7. Deadlock(MPI)
-```
+
+E) Resource Failure Class:
+
+1. CPUHog(Res) - delays a randomly selected return instruction by 3s.
+2. **Deadlock(Res)** - injects a deadlock before a call to pthread_join but only on the calling thread.
+3. InvalidPointer(Res) - corrupts a randomly selected return value from malloc, or calloc.
+4. LowMemory(Res) - allocates some memory for malloc or calloc (may be more or less than the amount requested), but such that no more memory can be allocated after this call.
+5. MemoryExhaustion(Res) - malloc or calloc returns NULL, and no more memory can be allocated after this call.
+6. MemoryLeak(Res) - free frees newly allocated memory (the intended location (`void * ptr`) remains un-freed).
+7. StalePointer(Res) - frees an allocation right after a call to malloc, or calloc.
+8. **ThreadKiller(Res)** - pthread_cancels() a thread created by pthread_create or `pthread_t thread` of pthread_join.
+9. UnderAccumulator(Res) - over allocates malloc or calloc by 40 bytes (`size_t`).
 
 F) Timing Failure Class:
-```
- 1. RaceCondition(Timing)
- 2. HighFrequentEvent(Timing) (not specified as a FIDL yaml)
-```
 
-These failures are automatically built with the `setup` script. You can also build these yourself by executing `./FIDL-Algorithm.py -a default`. 38 of the failures are specified in the file `<LLFI_SRC_ROOT>/tools/FIDL/config/default_failures.yaml`. To modify the behaviour of these failures, modify this file and rebuild LLFI.
+ 1. **RaceCondition(Timing)** - inserts a race condition after calls to pthread_mutex_lock.
+ 2. HighFrequentEvent(Timing) (not specified as a FIDL yaml) - delays a randomly selected return instruction by 3s (this failure has a higher chance (2x) of selecting returns from fread, fopen, and fwrite).
+
+These failures are automatically built with the `setup` script. You can also build these yourself by executing `./FIDL-Algorithm.py -a default`. 36 of the failures are specified in the file `<LLFI_SRC_ROOT>/tools/FIDL/config/default_failures.yaml`. To modify the behaviour of these failures, modify this file and rebuild LLFI.
 
 ## FIDL yaml parameters
 
@@ -152,7 +145,7 @@ If `return` is selected in `Trigger:`, **this does not need to be specified** (t
 The following basic injection can be specified:
 
 1. `Corrupt` - Uses the BitCorruptionInjector to to flip a random bit in the selected register
-2. `Freeze` - A `while (true);` is injected.
+2. `Freeze` - A `while (1);` is injected.
 3. `Delay` - Delays computation in the injected instruction by 3s.
 
 More complicated injections can be specified under `Action: Perturb:`:
@@ -183,7 +176,7 @@ Action:
   Perturb: MemoryExhaustionInjector
   option: False
 ```
-`True` indicates that no memory should be allocated, while `False` indicates that some memory should be allocated for `malloc` or `calloc`.
+`True` indicates that no memory should be allocated (`NULL` is returned), while `False` indicates that some memory should be allocated for `malloc` or `calloc`. Note that in both of these options, no more memory can be allocated after the injection.
 
 For `InappropriateCloseInjector` you also need to specify a boolean `option:`, like so: 
 ```
@@ -191,7 +184,7 @@ Action:
   Perturb: InappropriateCloseInjector
   option: False
 ```
-`True` indicates the `FILE` should be close, while `False` indicates that a fake `FILE` will remain open.
+`True` indicates the `FILE` should be close, while `False` indicates that a fake `FILE` will be open and the pointer to it passed back in `*buf`.
 
 For further details regarding what each action does, refer to the file `<LLFI_SRC_ROOT>/runtime_lib/_SoftwareFaultInjectors.cpp`.
 
