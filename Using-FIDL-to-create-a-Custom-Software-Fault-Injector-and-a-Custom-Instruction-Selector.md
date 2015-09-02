@@ -34,12 +34,12 @@ LLFI comes with 39 default software failures, with 36/37 failures written as a F
 A) API Failure Class:
 
 1. BufferOverflow(API) - causes a buffer overflow in the fread or fwrite function (`size_t count` is incremented by 45).
-2. BufferUnderflow(API)- causes a buffer underflow in the fread or fwrite function (`size_t count` is decremented by 40).
+2. BufferUnderflow(API) - causes a buffer underflow in the fread or fwrite function (`size_t count` is decremented by 40).
 3. InappropriateClose(API) - fclose is called right after a call to fopen.
 4. IncorrectOutput(API) - corrupts a randomly selected return value.
 5. NoClose(API) - the file remains open after a call to fclose (a fake file is opened and closed instead).
 6. NoOpen(API) - corrupts `const char * filename` of fopen.
-7. NoOutput(API) - `while (1);` is injected before a return instruction.
+7. NoOutput(API) - `while (1);` is injected before a randomly selected return instruction.
 8. WrongAPI(API) - corrupts `FILE * stream` of fread, fwrite, fgetc, or fopen.
 9. WrongMode(API) - corrupts `const char * mode` of fopen (leading to the file being opened in the wrong mode).
 
@@ -61,14 +61,13 @@ C) Input/Output Failure Class:
 
 D) Message Passing Failure Class:
 
-1. Deadlock(MPI) - 
- 1. NoMessage(MPI)
- 2. InvalidMessage(MPI)
- 3. NoAck(MPI)
- 4. NoDrain(MPI)
- 5. InvalidSender(MPI)
- 6. PacketStorm(MPI)
- 7. Deadlock(MPI)
+1. Deadlock(MPI) - corrupts `int socket` of recv, or send (system attempts to send/receive from the wrong socket, resulting in a deadlock).
+2. InvalidMessage(MPI) - increments the pointer `void * buffer` of recv, or send by 1024.
+3. InvalidSender(MPI) - corrupt `struct sockaddr *address` of connect, or accept.
+4. NoAck(MPI) - `while (1);` is injected before returning from recv().
+5. NoDrain(MPI) - sets `int flags` of recv to 5000.
+6. NoMessage(MPI) - `while (1);` is injected before calling recv, or send.
+7. PacketStorm(MPI) - decrements `size_t length` (specified buffer length) of recv by 40
 
 E) Resource Failure Class:
 
