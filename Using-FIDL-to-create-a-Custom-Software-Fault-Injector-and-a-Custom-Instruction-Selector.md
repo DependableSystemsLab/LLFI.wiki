@@ -83,7 +83,7 @@ E) Resource Failure Class:
 
 F) Timing Failure Class:
 
- 1. RaceCondition(Timing) - causes pthread_mutex_lock() to lock a fake mutex (inducing a race condition).
+ 1. RaceCondition(Timing) - causes pthread_mutex_lock() or pthread_mutex_trylock() to lock a fake mutex (inducing the race condition).
  2. HighFrequentEvent(Timing) (not specified as a FIDL yaml) - delays a randomly selected return instruction by 3s (this failure has a higher chance (2x) of selecting returns from fread, fopen, and fwrite).
 
 These failures are automatically built with the `setup` script. You can also build these yourself by executing `./FIDL-Algorithm.py -a default`. 36 of the failures are specified in the file `<LLFI_SRC_ROOT>/tools/FIDL/config/default_failures.yaml`. To modify the behaviour of these failures, modify this file and rebuild LLFI.
