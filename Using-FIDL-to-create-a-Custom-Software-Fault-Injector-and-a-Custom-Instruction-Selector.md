@@ -78,12 +78,12 @@ E) Resource Failure Class:
 5. MemoryExhaustion(Res) - malloc or calloc returns NULL, and no more memory can be allocated after this call.
 6. MemoryLeak(Res) - free frees newly allocated memory (the intended location (`void * ptr`) remains un-freed).
 7. StalePointer(Res) - frees an allocation right after a call to malloc, or calloc.
-8. **ThreadKiller(Res)** - pthread_cancels() a thread created by pthread_create or `pthread_t thread` of pthread_join.
+8. ThreadKiller(Res) - pthread_cancels() `pthread_t thread` of pthread_join.
 9. UnderAccumulator(Res) - over allocates malloc or calloc by 40 bytes (`size_t`).
 
 F) Timing Failure Class:
 
- 1. **RaceCondition(Timing)** - inserts a race condition after calls to pthread_mutex_lock.
+ 1. RaceCondition(Timing) - causes pthread_mutex_lock() to lock a fake mutex (inducing a race condition).
  2. HighFrequentEvent(Timing) (not specified as a FIDL yaml) - delays a randomly selected return instruction by 3s (this failure has a higher chance (2x) of selecting returns from fread, fopen, and fwrite).
 
 These failures are automatically built with the `setup` script. You can also build these yourself by executing `./FIDL-Algorithm.py -a default`. 36 of the failures are specified in the file `<LLFI_SRC_ROOT>/tools/FIDL/config/default_failures.yaml`. To modify the behaviour of these failures, modify this file and rebuild LLFI.
