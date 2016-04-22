@@ -34,7 +34,7 @@ Under the same directory of `factorial.ll` (the parent directory of `llfi/`), th
 **Option `-l<shared_library>`** specifies the shared libraries required for the program to link/run. It follows the same usage manner of common compilers. **`-L` option** is also provided to specify the search directories of shared libraries.
 
 ### **2) profile**:
-The script exists under `<LLFI_DST_ROOT>/bin/`. The script executes the profiling executable that is generated in step 1), and produces `llfi.prof.stat.txt` which will be used by the fault injection executable. (**DEPRECATE:** To run this, you need to sit at the parent directory of the profiling executable (`*-profiling.exe`), which is the same directory as input IR file if you haven't moved files after step 1)). More details can be found by running `profile --help`. (**DEPRECATE:** NOTE: If you call this script from the command line, your first argument should be `--CLI`. )
+The script exists under `<LLFI_DST_ROOT>/bin/`. The script executes the profiling executable that is generated in step 1), and produces `llfi.prof.stat.txt` which will be used by the fault injection executable. (**DEPRECATE:** To run this, you need to sit at the parent directory of the profiling executable (`*-profiling.exe`), which is the same directory as input IR file if you haven't moved files after step 1)). More details can be found by running `profile --help`.
 
 Example:
 ```
@@ -55,7 +55,7 @@ Under `llfi/`, following files should be generated:
 
 
 ###**3) injectfault**:
-The script exists under `<LLFI_DST_ROOT>/bin/`. The script executes the fault injection executable that is generated in step 1). (**DEPRECATE:** To run this, you need to sit at the parent directory of the fault injection executable (`*-faultinjection.exe`), which is the same directory as input IR file if you haven't moved files after step 1)). More details can be found by running `injectfault --help`. To run this, _input.yaml_ must contain parameters under `runOption:` Please see below for the _input.yaml_ guide. (**DEPRECATE:** NOTE: If you call this script from the command line, your first argument should be `--CLI`). 
+The script exists under `<LLFI_DST_ROOT>/bin/`. The script executes the fault injection executable that is generated in step 1). (**DEPRECATE:** To run this, you need to sit at the parent directory of the fault injection executable (`*-faultinjection.exe`), which is the same directory as input IR file if you haven't moved files after step 1)). More details can be found by running `injectfault --help`. To run this, _input.yaml_ must contain parameters under `runOption:` Please see below for the _input.yaml_ guide. 
 
 These scripts should be run in order initially for each target IR file. After compilation of the target program, and the creation of the profiling and fault injection executables, you may choose to only run `injectfault` to test different fault injections. However, if you need to make changes on the `compileOption` in _input.yaml_ (e.g. Inject into different sets of instructions.), you need to restart the procedure from step 1)
 
