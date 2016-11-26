@@ -29,7 +29,7 @@ For Software Failures Injection, select "Software Injection", then select one of
 
 The figure below is a successful completion of hardware faults profiling.
 
-![https://s21.postimg.org/dnr01xcx3/image.png](Profiling)
+![Profiling](https://s15.postimg.org/lv4gbc25n/image.png)
 
 **4) Runtime Options**: Click on the "Runtime Options" to configure the fault injection. The user can also save the profile by checking the "Save Profile" checkbox before clicking "Submit". If the user uploaded a .yaml file with the runtime options then this step could be skipped. Click on the "Delete Run" button to delete a runtime option. 
 
