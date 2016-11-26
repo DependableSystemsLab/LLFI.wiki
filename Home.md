@@ -11,6 +11,10 @@ Describes the steps in using LLFI, their purpose and their input/output dependen
 
 Describes the steps in using LLFI with the GUI
 
+[[ Get Started with LLFI using the WEB GUI | Get Started with using LLFI with WEB GUI]]
+
+Describes the steps in using LLFI with the WEB GUI
+
 [[Get Started with LLFI using the command line|Get Started with LLFI Using Command Line]]
    
 Discusses how to use provided utilities (scripts) to perform fault injections from the command line.
