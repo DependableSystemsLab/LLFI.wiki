@@ -6,7 +6,8 @@ The first step is to select the target program for fault injection. The user can
 
 The figure below is a screenshot for opening a single file. 
 
-![](1231)
+![fileUpload](https://s14.postimg.org/ynb8tj1jl/image.png)
+
 The procedure contains the following steps once the file or project is uploaded: 
 
 **1) Compile To IR**: If a C/C++ source file or project is uploaded then click on the "Compile To IR" button. When the program is successfully compiled, a success message with the name of IR file that is created will be displayed. The figure below is a screenshot of a successful completion of "Compile To IR".
