@@ -79,9 +79,9 @@ After it finishes, following files will generated:
 **`llfi/llfi_stat_output/llfi.stat.fi.injectedfaults._m_-_n_.txt`**: These files store important information of the injected fault for each faulty run. The names of these files also follow the same manner as the files in `llfi/error_output`. Each file contains the detailed low-level information of the injected fault of its corresponding faulty run. Here is an example of its content:
 
 ```
-FI stat: fi_type=bitflip, fi_index=1998, fi_cycle=1523447, fi_reg_index=0, fi_reg_pos=2 fi_reg_width=64, fi_bit=47, opcode=getelementptr
+FI stat: fi_type=bitflip, fi_max_multiple=3, fi_index=1998, fi_cycle=1523447, fi_reg_index=0, fi_reg_pos=2 fi_reg_width=64, fi_bit=47, opcode=getelementptr
 ```
-The message above shows that this injection is done with _bitflip_ type fault (fi_type), the llfi\_index of the static instruction being corrupted is 1998 (fi_index), the injection is done at dynamic counts: 1523447 (fi_cycle), the corrupted register is the first potential fault injection register of the selected instruction (fi_reg_index) and is the 2nd source register (fi_reg_pos -> 0: destination register, 1: first source register, 2: second source register ...). The target register is 64-bit wide (fi_reg_width), the flipped bit is 47th bit (fi_bit). The opcode of the selected instruction is _getelementptr_, an LLVM IR instruction type, (opcode).
+The message above shows that this injection is done with _bitflip_ type fault (fi_type), the maximum number of bit-flips that could occur in one run of the program under test is equal to 3 (fi_max_multiple), the llfi\_index of the static instruction being corrupted is 1998 (fi_index), the injection is done at dynamic counts: 1523447 (fi_cycle), the corrupted register is the first potential fault injection register of the selected instruction (fi_reg_index) and is the 2nd source register (fi_reg_pos -> 0: destination register, 1: first source register, 2: second source register ...). The target register is 64-bit wide (fi_reg_width), the flipped bit is 47th bit (fi_bit). The opcode of the selected instruction is _getelementptr_, an LLVM IR instruction type, (opcode).
 
 **`llfi/llfi_stat_output/llfi.stat.trace._m_-_n_.txt`**: These files are tracing records of the corresponding faulty runs. These are generated if `tracingPropagation:` is set to True and used later in trace analysis.
 
@@ -252,6 +252,9 @@ An example of **_tracingPropagation_** block:
 * ***fi_bit***: The bit you want to inject faults into. If not specified, LLFI will randomly pick one of the target register bits for fault injection. We recommend you not to specify the option unless you know what you are doing (e.g. you are reproducing a fault injection experiment). This option is **not valid for Software Failure** injection.
 * ***fi_num_bits***: specify the number of bits to flip for one faulty register. *ONLY* works when _fi_type_ is set to _bitflip_.
 * ***window_len***: specify the maximum number of dynamic instances between *TWO* consecutive faults. This option is **not valid for Software Failure** injection.
+* ***fi_max_multiple***: Specify the number of bits to flip in one run of the program under test. NOTE that these number of bits are flipped in multiple words. The distance between each consecutive injection is controlled by _window_len_multiple_startindex_ and _window_len_multiple_endindex_. Also NOTE that _window_len_ and _fi_max_multiple_ cannot be used with this option. Use _fi_max_multiple_ along with _window_len_multiple_startindex_ and _window_len_multiple_endindex_ if you want to inject multiple bit-flip faults in multiple words. If you want to inject multiple faults into the same word, use _fi_num_bits_ instead. *ONLY* works when _fi_type_ is set to _bitflip_.
+* ***window_len_multiple_startindex***: Specify the lower bound for the number of dynamic instructions executed between *TWO* consecutive faults. NOTE that the actual distance between each *TWO* consecutive injections is randomly selected between the _window_len_multiple_startindex_ and _window_len_multiple_endindex_. Also NOTE that _window_len_ and _fi_max_multiple_ cannot be used with this option. This option is **not valid for Software Failure** injection.
+* ***window_len_multiple_endindex***: Specify the upper bound for the number of dynamic instructions executed between *TWO* consecutive faults. NOTE that the actual distance between each *TWO* consecutive injections is randomly selected between the _window_len_multiple_startindex_ and _window_len_multiple_endindex_. Also NOTE that _window_len_ and _fi_max_multiple_ cannot be used with this option. This option is **not valid for Software Failure** injection.
 * ***timeOut***: use a different timeout value for this run block, instead of using a defaultTimeOut value (by default set to 500 seconds).
 
 An example of several runOption block:
@@ -279,6 +282,28 @@ runOption:
         fi_index: 664
         fi_reg_index: 0
         timeOut: 1000
+
+	### define a specific maximum number of faults to occur in one run of a program in multiple words. The distance between each injection is a randomly selected value between the start and the end window length index###
+    - run:
+        numOfRuns: 5
+        fi_type: bitflip
+        fi_max_multiple: 4
+        window_len_multiple_startindex: 2
+        window_len_multiple_endindex: 10
+
+	### defines a campaign with multiple bit-flip injections starting from injecting a fault in a specific location that is specified by the fi_cycle, fi_cycle, fi_index, fi_reg_index, fi_reg_pos and fi_bit. This configurations is useful to compare the result of a single bit-flip injection with the multiple bit-flip injections.###
+    - run:
+        numOfRuns: 5
+        fi_type: bitflip
+        fi_cycle: 684347
+        fi_index: 417
+        fi_reg_index: 0
+        fi_reg_pos: 1
+        fi_bit: 15
+        fi_max_multiple: 3
+        window_len_multiple_startindex: 10
+        window_len_multiple_endindex: 10
+
 ```
 
 ###**kernelOption**
