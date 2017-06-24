@@ -1,7 +1,7 @@
 # DSN 2017 Tutorial Activity - Instructions
 
 ## Setup
-For Windows, install [XMing](https://sourceforge.net/projects/xming/). Be sure to install Putty as part of the bundled installation process.
+For Windows, install [XMing](https://sourceforge.net/projects/xming/). Be sure to install Putty as part of the bundled installation process.  
 For Mac and Linux, no additional installation is necessary.
 
 ## Connecting to the LLFI Server  
@@ -30,10 +30,10 @@ You will be assigned a folder on the server for this tutorial. Please navigate t
 `instrument --readable binarytree.ll`
 
 4. Profiling  
-`profile llfi/binary-profiling.exe 6`
+`profile llfi/binarytree-profiling.exe 6`
 
 5. Fault Injection  
-`injectfault llfi/binary-faultinjection.exe 6`
+`injectfault llfi/binarytree-faultinjection.exe 6`
 
 
 ## Part 2: Software Fault Injection  
@@ -46,10 +46,10 @@ You will be assigned a folder on the server for this tutorial. Please navigate t
 `instrument --readable binarytree.ll`
 
 4. Profiling  
-`profile llfi/binary-profiling.exe 6`
+`profile llfi/binarytree-profiling.exe 6`
 
 5. Fault Injection  
-`injectfault llfi/binary-faultinjection.exe 6`
+`injectfault llfi/binarytree-faultinjection.exe 6`
 
 6. Trace Propagation  
 For Windows users only, press the XMing icon once in the start menu before attempting this step.
