@@ -2,7 +2,7 @@
 
 ## Setup
 For Windows, install [XMing](https://sourceforge.net/projects/xming/). Be sure to install Putty as part of the bundled installation process.  
-For Mac and Linux, no additional installation is necessary.
+For Mac and Linux, no installation is necessary.
 
 ## Connecting to the LLFI Server  
 ### Windows  
