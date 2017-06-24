@@ -24,7 +24,7 @@ You will be assigned a folder on the server for this tutorial. Please navigate t
 1. Navigate to the Hardware folder.
 
 2. Compilation from C file to IR.  
-`clang -S -emit-llvm binarytree.c`
+`clang -S -emit-llvm binarytree.c -o binarytree.ll`
 
 3. Instrumentation  
 `instrument --readable binarytree.ll`
@@ -40,7 +40,7 @@ You will be assigned a folder on the server for this tutorial. Please navigate t
 1. Navigate to the Software folder.
 
 2. Compilation from C file to IR.  
-`clang -S -emit-llvm binarytree.c`
+`clang -S -emit-llvm binarytree.c -o binarytree.ll`
 
 3. Instrumentation  
 `instrument --readable binarytree.ll`
