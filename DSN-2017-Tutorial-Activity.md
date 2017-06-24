@@ -52,7 +52,7 @@ You will be assigned a folder on the server for this tutorial. Please navigate t
 `injectfault llfi/binarytree-faultinjection.exe 6`
 
 6. Trace Propagation  
-For Windows users only, press the XMing icon once in the start menu before attempting this step.
+For Windows users, press the XMing icon once in the start menu before attempting this step. Linux and Mac users do not require XMing.
 
 `tracediff llfi/baseline/llfi.stat.trace.prof.txt llfi/llfi_stat_output/llfi.stat.trace.0-5.txt > diffReport.txt` (Modify the 5 to the desired trace number.)  
 `traceontograph diffReport.txt llfi.stat.graph.dot > tracedGraph.dot`  
