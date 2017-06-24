@@ -1,7 +1,7 @@
 # DSN 2017 Tutorial Activity - Instructions
 
 ## Setup
-For Windows, install Putty. (Optional: [XMing](https://sourceforge.net/projects/xming/) for GUI forwarding) 
+For Windows, install [Putty](http://www.putty.org/). (Optional: [XMing](https://sourceforge.net/projects/xming/) for GUI forwarding) 
 For Mac and Linux, no installation is necessary.
 
 ## Connecting to the LLFI Server  
