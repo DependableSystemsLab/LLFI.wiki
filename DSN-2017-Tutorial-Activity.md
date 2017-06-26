@@ -60,7 +60,9 @@ You will not be able to run zgrviewer on the server, as it requires a GUI interf
 ## Useful Commands
 
 1. Count how many files contain the text of "128,4,-128 32,6,-32" in the current directory.
+
 `grep -r "128,4,-128 32,6,-32" ./ | wc -l`
 
 2. Count how many files are there in the directory.
+
 `find . -type f | wc -l`
