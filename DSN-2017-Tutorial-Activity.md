@@ -27,7 +27,7 @@ You will be assigned a folder on the server for this tutorial. Please navigate t
 `clang -S -emit-llvm binarytree.c -o binarytree.ll`
 
 3. Instrumentation  
-`instrument --readable binarytree.ll`
+`instrument --readable -lm binarytree.ll`
 
 4. Profiling  
 `profile llfi/binarytree-profiling.exe 6`
@@ -43,7 +43,7 @@ You will be assigned a folder on the server for this tutorial. Please navigate t
 `clang -S -emit-llvm binarytree.c -o binarytree.ll`
 
 3. Instrumentation  
-`instrument --readable binarytree.ll`
+`instrument --readable -lm binarytree.ll`
 
 4. Profiling  
 `profile llfi/binarytree-profiling.exe 6`
