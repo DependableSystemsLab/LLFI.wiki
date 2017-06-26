@@ -1,5 +1,10 @@
 # DSN 2017 Tutorial Activity - Instructions
 
+## Tutorial Slides
+
+http://blogs.ubc.ca/karthik/files/2017/06/LLFI-part1.pdf
+http://blogs.ubc.ca/karthik/files/2017/06/LLFI-part2.pdf
+
 ## Setup
 For Windows, install [Putty](http://www.putty.org/).
 For Mac and Linux, no installation is necessary.
