@@ -58,3 +58,11 @@ Describes the FIDL tool and how it integrates with LLFI. The FIDL tool automatic
 [[How to Use the Test Suite of LLFI|Test-Suite-for-Regression-Test]]
 
 Describes how to use the test suite of LLFI. Regression test is required for developing LLFI whenever new changes are added to the repository.
+
+## Tutorials
+
+Tutorial activities involving LLFI have been conducted at two conference venues, information linked below.
+
+[ISSRE 2019](https://github.com/DependableSystemsLab/LLFI/tree/master/tutorials/ISSRE19)
+
+[DSN 2017](https://github.com/DependableSystemsLab/LLFI/wiki/DSN-2017-Tutorial-Activity)
